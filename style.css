@@ -1,0 +1,2887 @@
+< !DOCTYPE html><html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><title>Tamil Nadu Agricultural Advisory</title><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"><style> :root {
+    --primary-green: #2e7d32;
+    --light-green: #4caf50;
+    --dark-green: #1b5e20;
+    --primary-blue: #1565c0;
+    --light-blue: #bbdefb;
+    --white: #ffffff;
+    --light-gray: #f5f5f5;
+    --dark-gray: #424242;
+    --card-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+body {
+    background: linear-gradient(135deg, #e8f5e9, #bbdefb);
+    color: #333;
+    line-height: 1.6;
+    min-height: 100vh;
+}
+
+.container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 20px;
+}
+
+/* Header Styles */
+header {
+    background: linear-gradient(90deg, var(--primary-blue), var(--primary-green));
+    color: white;
+    padding: 15px 20px;
+    border-radius: 10px;
+    box-shadow: var(--card-shadow);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 25px;
+}
+
+.logo {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.logo i {
+    font-size: 28px;
+}
+
+.logo h1 {
+    font-size: 24px;
+    font-weight: 600;
+}
+
+.translator {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.translator select {
+    padding: 8px 12px;
+    border-radius: 5px;
+    border: none;
+    background: var(--white);
+    color: var(--dark-gray);
+}
+
+/* Search Section */
+.search-section {
+    background: var(--white);
+    padding: 20px;
+    border-radius: 10px;
+    box-shadow: var(--card-shadow);
+    margin-bottom: 25px;
+    text-align: center;
+}
+
+.search-section h1 {
+    color: var(--primary-green);
+    margin-bottom: 10px;
+}
+
+.subtitle {
+    color: var(--dark-gray);
+    margin-bottom: 15px;
+}
+
+.search-container {
+    display: flex;
+    gap: 10px;
+    justify-content: center;
+    flex-wrap: wrap;
+}
+
+.search-container input {
+    padding: 12px 15px;
+    border: 1px solid #ddd;
+    border-radius: 5px;
+    width: 300px;
+    max-width: 100%;
+    font-size: 16px;
+}
+
+.search-container button {
+    padding: 12px 20px;
+    background: var(--primary-green);
+    color: white;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    font-size: 16px;
+    transition: background 0.3s;
+}
+
+.search-container button:hover {
+    background: var(--dark-green);
+}
+
+/* Main Content */
+.main-content {
+    display: flex;
+    flex-direction: column;
+    gap: 25px;
+}
+
+/* Card Styles */
+.card {
+    background: var(--white);
+    border-radius: 10px;
+    box-shadow: var(--card-shadow);
+    padding: 20px;
+    margin-bottom: 25px;
+    border: 1px solid var(--primary-blue);
+}
+
+.card h3 {
+    color: var(--primary-green);
+    margin-bottom: 15px;
+    padding-bottom: 10px;
+    border-bottom: 1px solid var(--light-blue);
+    text-align: center;
+}
+
+/* Weather Card */
+.weather-card {
+    border-left: 1px solid var(--primary-blue);
+}
+
+.weather-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 15px;
+}
+
+.district-name {
+    font-size: 18px;
+    font-weight: 600;
+    color: var(--primary-blue);
+}
+
+.weather-icon {
+    font-size: 30px;
+    color: var(--primary-blue);
+}
+
+.temp-display {
+    text-align: center;
+    margin-bottom: 15px;
+}
+
+.temp-value {
+    font-size: 32px;
+    font-weight: bold;
+    color: var(--primary-blue);
+}
+
+.temp-description {
+    color: var(--dark-gray);
+    font-style: italic;
+}
+
+.weather-details {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 15px;
+}
+
+@media (max-width: 768px) {
+    .weather-details {
+        grid-template-columns: 1fr;
+    }
+}
+
+.weather-detail {
+    display: flex;
+    justify-content: space-between;
+    padding: 10px;
+    background: var(--light-gray);
+    border-radius: 5px;
+}
+
+.detail-label {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-weight: 600;
+}
+
+.detail-value {
+    font-weight: 600;
+    color: var(--primary-blue);
+}
+
+/* Crops and Diseases Cards */
+.crops-diseases-container {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 20px;
+}
+
+@media (max-width: 768px) {
+    .crops-diseases-container {
+        grid-template-columns: 1fr;
+    }
+}
+
+.crops-card,
+.diseases-card {
+    background: var(--white);
+    border-radius: 10px;
+    box-shadow: var(--card-shadow);
+    padding: 20px;
+    border: 1px solid var(--primary-blue);
+}
+
+.crops-card h4,
+.diseases-card h4 {
+    color: var(--primary-green);
+    margin-bottom: 15px;
+    padding-bottom: 10px;
+    border-bottom: 1px solid var(--light-blue);
+    text-align: center;
+}
+
+.info-item {
+    margin-bottom: 12px;
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+}
+
+.info-label {
+    font-weight: 600;
+    color: var(--primary-blue);
+    min-width: 180px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.info-icon {
+    font-size: 18px;
+    width: 24px;
+    text-align: center;
+}
+
+.info-value {
+    flex: 1;
+}
+
+/* Historical Weather */
+.historical-weather {
+    display: grid;
+    grid-template-columns: repeat(6, 1fr);
+    gap: 10px;
+}
+
+@media (max-width: 768px) {
+    .historical-weather {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+.day-card {
+    background: var(--light-blue);
+    border-radius: 8px;
+    padding: 10px;
+    text-align: center;
+}
+
+.day-name {
+    font-weight: 600;
+    color: var(--primary-blue);
+    margin-bottom: 5px;
+}
+
+.day-temp {
+    font-size: 18px;
+    font-weight: bold;
+    color: var(--primary-green);
+}
+
+.day-description {
+    font-size: 12px;
+    color: var(--dark-gray);
+}
+
+/* Footer */
+footer {
+    text-align: center;
+    padding: 20px;
+    margin-top: 30px;
+    color: var(--dark-gray);
+    font-size: 14px;
+}
+
+/* Loading and Error States */
+.loading {
+    text-align: center;
+    padding: 20px;
+    color: var(--primary-blue);
+}
+
+.error {
+    text-align: center;
+    padding: 20px;
+    color: #f44336;
+    background: #ffebee;
+    border-radius: 8px;
+    margin: 15px 0;
+}
+
+.hidden {
+    display: none;
+}
+
+</style></head><body><div class="container"><header><div class="logo"><i class="fas fa-seedling"></i><h1>Tamil Nadu Agricultural Advisory</h1></div><div class="translator"><select id="language"><option value="en">English</option><option value="ta">தமிழ்</option><option value="hi">हिन्दी</option></select></div></header><section class="search-section"><h1>🌱 Tamil Nadu Agricultural Advisory</h1><p class="subtitle">Get weather-based crop recommendations and agricultural guidance for districts across Tamil Nadu</p><div class="search-container"><input type="text" id="cityInput" placeholder="Enter your city or district (e.g., Thoothukudi)"><button id="searchBtn">Search</button></div></section><div id="loading" class="loading hidden"><i class="fas fa-spinner fa-spin"></i>Loading data... </div><div id="error" class="error hidden"></div><div id="weatherResult" class="hidden"><div class="main-content">< !-- Current Weather Card --><div class="card weather-card"><h3>Current Weather</h3><div class="weather-header"><div class="district-name" id="districtName">-</div><div class="weather-icon" id="weatherIcon">-</div></div><div class="temp-display"><div class="temp-value" id="temperature">-</div><div class="temp-description" id="description">-</div></div><div class="weather-details"><div class="weather-detail"><div class="detail-label"><i class="fas fa-tint"></i><span>Humidity</span></div><div class="detail-value" id="humidity">-</div></div><div class="weather-detail"><div class="detail-label"><i class="fas fa-wind"></i><span>Wind</span></div><div class="detail-value" id="wind">-</div></div><div class="weather-detail"><div class="detail-label"><i class="fas fa-compress-alt"></i><span>Pressure</span></div><div class="detail-value" id="pressure">-</div></div></div></div>< !-- Crops and Diseases Cards --><div class="crops-diseases-container"><div class="card crops-card"><h4>Recommended Crops</h4><div id="cropsList">< !-- Crop details will be inserted here --></div></div><div class="card diseases-card"><h4>Possible Diseases & Prevention</h4><div id="diseasesList">< !-- Disease details will be inserted here --></div></div></div>< !-- Historical Weather Card --><div class="card"><h3>Last 6 Days Weather</h3><div class="historical-weather" id="historicalWeather">< !-- Historical weather cards will be inserted here --></div></div></div></div><footer><p>© 2023 Tamil Nadu Agricultural Advisory | Empowering Farmers with Data-Driven Insights</p></footer></div><script> // District data for all 38 districts of Tamil Nadu
+
+const districtData= {
+    "Chennai": {
+
+        rainfall: 1400,
+        crops: {
+            lowTemp: {
+                soil: "Sandy, Sandy Loam",
+                    range: "18°C - 25°C",
+                    suitable: "Leafy Vegetables (Spinach, Coriander), Carrot, Radish",
+                    why: "Sandy loam is easy for root penetration. Cool weather prevents bolting in leafy vegetables.",
+                    growth: "Nov - Feb",
+                    fertilizer: "Nitrogen-rich fertilizers (e.g., 100:50:50 NPK kg/ha for leafy greens)",
+                    irrigation: "Frequent light sprinkler or drip irrigation to maintain moisture",
+                    disease: "Damping Off in seedlings",
+                    symptoms: "Water-soaked lesions on stems at soil level, causing seedlings to collapse",
+                    prevention: "Use well-drained soil media. Treat seeds with Trichoderma viride (4 g/kg seed)"
+            }
+
+            ,
+            mediumTemp: {
+                soil: "Sandy, Sandy Loam",
+                    range: "25°C - 32°C",
+                    suitable: "Short-duration Paddy, Fodder Crops (Sorghum, Maize)",
+                    why: "Utilizes seasonal rainfall for quick-growing crops. Sandy soil drains well",
+                    growth: "Kuruvai Paddy: Sep - Dec",
+                    fertilizer: "Balanced NPK (100:50:50 kg/ha). Use slow-release nitrogen fertilizers",
+                    irrigation: "Largely rain-fed. Supplemental irrigation if rains are erratic",
+                    disease: "Rice Sheath Blight",
+                    symptoms: "Oval or irregular greyish spots on leaf sheaths, leading to unfilled grains",
+                    prevention: "Avoid excess nitrogen. Spray Validamycin 3% L (2 ml/L)"
+            }
+
+            ,
+            highTemp: {
+                soil: "Sandy, Sandy Loam",
+                    range: "32°C - 40°C",
+                    suitable: "Coconut, Guava, Moringa (Drumstick)",
+                    why: "Deep-rooted trees that can access groundwater and tolerate high temperatures",
+                    growth: "Year-round production",
+                    fertilizer: "Regular application of Organic Manure and Potassium",
+                    irrigation: "Deep, infrequent irrigation to encourage deep root growth",
+                    disease: "Coconut Mite",
+                    symptoms: "Yellowish-brown patches on nuts, stunted nut development",
+                    prevention: "Spray Wettable Sulfur 80% WP (5g/L) on infected bunches"
+            }
+        }
+    }
+
+    ,
+    "Thoothukudi": {
+
+        rainfall: 600,
+        crops: {
+            lowTemp: {
+                soil: "Coastal Alluvial, Sandy, Saline",
+                    range: "18°C - 25°C",
+                    suitable: "Groundnut, Bengal Gram",
+                    why: "Cooler temperatures reduce evaporation stress, aiding pods",
+                    growth: "Nov - Feb",
+                    fertilizer: "For Groundnut: 20:60:40 kg NPK/ha + Gypsum",
+                    irrigation: "2-3 light irrigations with good quality water",
+                    disease: "Pod Sucking Bug in Pulses",
+                    symptoms: "Discolored, shriveled seeds",
+                    prevention: "Spray Monocrotophos 36% SL during pod formation"
+            }
+
+            ,
+            mediumTemp: {
+                soil: "Coastal Alluvial, Sandy, Saline",
+                    range: "25°C - 32°C",
+                    suitable: "Paddy (Salt-tolerant), Pulses",
+                    why: "Short monsoon utilized for salt-tolerant paddy",
+                    growth: "Oct - Jan",
+                    fertilizer: "For Paddy: 100:50:50 kg NPK/ha. Use Gypsum",
+                    irrigation: "Rain-fed and limited canal",
+                    disease: "Rice Sheath Blight",
+                    symptoms: "Oval spots on leaf sheaths",
+                    prevention: "Avoid excess nitrogen, spray Validamycin"
+            }
+
+            ,
+            highTemp: {
+                soil: "Coastal Alluvial, Sandy, Saline",
+                    range: "32°C - 40°C",
+                    suitable: "Pearl Millet, Pulses (Horse Gram)",
+                    why: "Highly drought and heat-tolerant crops for dry, saline soils",
+                    growth: "Apr - Jul",
+                    fertilizer: "Low dose; 40:30:30 kg NPK/ha. Focus on organic manures",
+                    irrigation: "Life-saving drip irrigation with good water",
+                    disease: "Millet Ergot",
+                    symptoms: "Honeydew secretion, sclerotia formation",
+                    prevention: "Use resistant varieties, treat seeds with brine"
+            }
+        }
+    }
+}
+
+;
+
+// DOM Elements
+const searchBtn=document.getElementById('searchBtn');
+const cityInput=document.getElementById('cityInput');
+const weatherResult=document.getElementById('weatherResult');
+const loading=document.getElementById('loading');
+const errorBox=document.getElementById('error');
+const districtNameEl=document.getElementById('districtName');
+const weatherIconEl=document.getElementById('weatherIcon');
+const temperatureEl=document.getElementById('temperature');
+const descriptionEl=document.getElementById('description');
+const humidityEl=document.getElementById('humidity');
+const windEl=document.getElementById('wind');
+const pressureEl=document.getElementById('pressure');
+const cropsList=document.getElementById('cropsList');
+const diseasesList=document.getElementById('diseasesList');
+const historicalWeatherEl=document.getElementById('historicalWeather');
+const languageSelect=document.getElementById('language');
+
+// API Key
+const apiKey="e9ca91262464df8ffd1c4d12b45dda27";
+
+// Translation dictionaries
+const translations= {
+    en: {
+        title: "Tamil Nadu Agricultural Advisory",
+            subtitle: "Get weather-based crop recommendations and agricultural guidance for districts across Tamil Nadu",
+            placeholder: "Enter your city or district (e.g., Thoothukudi)",
+            search: "Search",
+            currentWeather: "Current Weather",
+            humidity: "Humidity",
+            wind: "Wind",
+            pressure: "Pressure",
+            recommendedCrops: "Recommended Crops",
+            possibleDiseases: "Possible Diseases & Prevention",
+            last6Days: "Last 6 Days Weather",
+            crop: "Crop",
+            soilType: "Soil Type",
+            temperatureRange: "Temperature Range",
+            whySuitable: "Why suitable",
+            growthPeriod: "Growth Period",
+            fertilizer: "Fertilizer Recommendation",
+            irrigation: "Irrigation Advice",
+            disease: "Disease",
+            symptoms: "Symptoms",
+            prevention: "Prevention",
+            loading: "Loading data...",
+            error: "City not found. Please check the spelling."
+    }
+
+    ,
+    ta: {
+        title: "தமிழ்நாடு வேளாண்மை ஆலோசனை",
+        subtitle: "தமிழ்நாட்டின் மாவட்டங்களுக்கான வானிலை அடிப்படையிலான பயிர் பரிந்துரைகள் மற்றும் வேளாண்மை வழிகாட்டுதலைப் பெறுங்கள்",
+        placeholder: "உங்கள் நகரம் அல்லது மாவட்டத்தை உள்ளிடவும் (எ.கா., தூத்துக்குடி)",
+        search: "தேடு",
+        currentWeather: "தற்போதைய வானிலை",
+        humidity: "ஈரப்பதம்",
+        wind: "காற்று",
+        pressure: "அழுத்தம்",
+        recommendedCrops: "பரிந்துரைக்கப்பட்ட பயிர்கள்",
+        possibleDiseases: "சாத்தியமான நோய்கள் & தடுப்பு",
+        last6Days: "கடந்த 6 நாட்கள் வானிலை",
+        crop: "பயிர்",
+        soilType: "மண் வகை",
+        temperatureRange: "வெப்பநிலை வரம்பு",
+        whySuitable: "ஏன் பொருத்தமானது",
+        growthPeriod: "வளர்ச்சிக் காலம்",
+        fertilizer: "உர பரிந்துரை",
+        irrigation: "பாசன ஆலோசனை",
+        disease: "நோய்",
+        symptoms: "அறிகுறிகள்",
+        prevention: "தடுப்பு",
+        loading: "தரவு ஏற்றப்படுகிறது...",
+        error: "நகரம் கிடைக்கவில்லை. எழுத்துப்பிழையை சரிபார்க்கவும்."
+
+        const districtData= {
+            "அரியலூர்": {
+
+                rainfall: 925,
+                crops: {
+                    lowTemp: {
+                        soil: "கருமண், வண்டல் மண்",
+                            range: "18°C - 25°C",
+                            suitable: "நிலக்கடலை, கடலை, காய்கறிகள்",
+                            why: "குளிர்ந்த வெப்பநிலை நிலக்கடலை மற்றும் கடலைகளில் காய்கள் உருவாக்கத்திற்கு ஏற்றது",
+                            growth: "நவம்பரில் விதைத்து, பிப்ரவரியில் அறுவடை",
+                            fertilizer: "நிலக்கடலைக்கு: பூக்கும் நேரத்தில் ஜிப்சம் (500 கிகி/ஹெக்டேர்). கடலைக்கு: பாஸ்பரஸ் (50 கிகி/ஹெக்டேர்)",
+                            irrigation: "2-3 மெல்லிய பாசனம் தேவை. முக்கிய நிலைகள்: பூக்கும் மற்றும் காய் உருவாகும் நேரம்",
+                            disease: "நிலக்கடலை இலைப்புள்ளி (திக்கா)",
+                            symptoms: "இலைகளில் வட்ட வடிவ பழுப்பு அல்லது கருப்பு புள்ளிகள், இலை உதிர்தல்",
+                            prevention: "மேன்கோசெப் 75% WP (2கிராம்/லிட்டர்) அல்லது கார்பெண்டாசிம் 50% WP (1கிராம்/லிட்டர்) தெளிக்கவும்"
+                    }
+
+                    ,
+                    mediumTemp: {
+                        soil: "கருமண், வண்டல் மண்",
+                            range: "25°C - 32°C",
+                            suitable: "நெல், கரும்பு, உளுந்து, பாசிப்பயிர்",
+                            why: "வண்டல் மண் வளமானது மற்றும் நல்ல நீர் தங்கும் திறன் கொண்டது, நெல் மற்றும் பருப்பு வகைகளுக்கு ஏற்றது",
+                            growth: "அக்டோபரில் விதைத்து, ஜனவரியில் அறுவடை",
+                            fertilizer: "நெல்லுக்கு: NPK 120:50:50 கிகி/ஹெக்டேர் விகிதத்தில். பருப்பு வகைகளுக்கு: பாஸ்பரஸ் மற்றும் ரைசோபியம் உயிர் உரம்",
+                            irrigation: "முக்கியமாக மழை நீர் சார்ந்தது. 7 நாட்களுக்கு மேல் வறட்சி இருந்தால் கூடுதல் பாசனம் தரவும்",
+                            disease: "நெல் பிளாஸ்ட்",
+                            symptoms: "இலைகளில் வைர வடிவ புள்ளிகள், கழுத்து அழுகல், 'வெள்ளை கதிர்' உருவாகும்",
+                            prevention: "எதிர்ப்பு வகைகளை பயன்படுத்தவும் (எ.கா., CO 51). முதல் அறிகுறியில் டிரைசைக்ளசோல் 75% WP தெளிக்கவும்"
+                    }
+
+                    ,
+                    highTemp: {
+                        soil: "கருமண், வண்டல் மண்",
+                            range: "32°C - 40°C",
+                            suitable: "பருத்தி, எள்ளு, பருப்பு வகைகள் (கொள்ளு)",
+                            why: "கருமண்ணின் அதிக நீர் தங்கும் திறன் கடும் வெப்பத்த期间 பயிர்களை ஆதரிக்கிறது",
+                            growth: "ஏப்ரலில் விதைத்து, ஜூலை வரை அறுவடை",
+                            fertilizer: "பருத்திக்கு: காய்கள் வளர்ச்சிக்கு அதிக பொட்டாசியம் (60:40:40 NPK/ஹெக்டேர்). பருப்பு வகைகளுக்கு: குறைந்த நைட்ரஜன், பாஸ்பரஸ் மீது கவனம்",
+                            irrigation: "சொட்டு பாசனம் முக்கியம். பருத்திக்கு 5-7 பாசனம் தேவை, பருப்பு வகைகளுக்கு 2-3 மெல்லிய பாசனம் தேவை",
+                            disease: "பருத்தி காய்புழு",
+                            symptoms: "மொட்டுகள் மற்றும் காய்களில் துளைகள், மொட்டுகள் உதிர்தல்",
+                            prevention: "ஃபெரோமோன் பொறிகள் @ 5/ஏக்கர் பயன்படுத்தவும். வேப்பெண்ணெய் (5%) அல்லது எமாமெக்டின் பென்சோயேட் தெளிக்கவும்"
+                    }
+                }
+            }
+
+            ,
+            "செங்கல்பட்டு": {
+
+                rainfall: 1200,
+                crops: {
+                    lowTemp: {
+                        soil: "கடற்கரை வண்டல், சிவப்பு மணல் களிமண்",
+                            range: "18°C - 25°C",
+                            suitable: "மலர்கள் (மல்லி, சம்பங்கி), காய்கறிகள் (தக்காளி, கத்தரி)",
+                            why: "குளிர்ந்த வெப்பநிலை மற்றும் குறைந்த ஈரப்பதம் மலரின் தரத்தை மேம்படுத்துகிறது மற்றும் பூஞ்சை நோய் அழுத்தத்தை குறைக்கிறது",
+                            growth: "நவம்பர் - மார்ச்",
+                            fertilizer: "மலர் தொடக்கத்திற்கு அதிக பாஸ்பரஸ் (எ.கா., மல்லிக்கு 120:180:120 NPK கிகி/ஹெக்டேர்)",
+                            irrigation: "இலைகளை உலர வைக்க சொட்டு பாசனம் மற்றும் நோய்களை தடுக்க",
+                            disease: "தக்காளி இலை சுருள் வைரஸ்",
+                            symptoms: "இலைகள் மேல்நோக்கி சுருண்டு மஞ்சள் நிறமாதல், கடுமையான வளர்ச்சி குன்றியது, காய் கட்டாதது",
+                            prevention: "எதிர்ப்பு வகைகளை பயன்படுத்தவும் (எ.கா., CO 3). வெள்ளை ஈ பரப்பிகளை கட்டுப்படுத்த இமிடாக்ளோப்ரிட் 17.8% SL பயன்படுத்தவும்"
+                    }
+
+                    ,
+                    mediumTemp: {
+                        soil: "கடற்கரை வண்டல், சிவப்பு மணல் களிமண்",
+                            range: "25°C - 32°C",
+                            suitable: "நெல், நிலக்கடலை",
+                            why: "கன மழை வளமான வண்டல் சமவெளிகளில் நெல்லின் அதிக நீர் தேவையை பூர்த்தி செய்கிறது",
+                            growth: "சம்பா நெல்: ஆகஸ்ட் - ஜனவரி",
+                            fertilizer: "நெல்லுக்கு நைட்ரஜனின் பிளவு பயன்பாடு. துத்தநாக குறைபாட்டிற்கு ஜிங்க் சல்பேட் பயன்படுத்தவும்",
+                            irrigation: "முக்கியமாக மழை நீர் சார்ந்தது. நீர் தேங்குதலை தடுக்க சரியான வடிகால் உறுதி செய்யவும்",
+                            disease: "நெல் இலை மடிப்புப்புழு",
+                            symptoms: "இலைகள் நீளவாக்கில் மடிந்து குட்டிகள் உள்ளே உணவு உட்கொள்வது, வெள்ளை கோடுகள்",
+                            prevention: "இயற்கை வேட்டையாடிகளை ஊக்குவிக்கவும். கார்ட்டாப் ஹைட்ரோகுளோரைடு 50% SP (1கிராம்/லிட்டர்) தெளிக்கவும்"
+                    }
+
+                    ,
+                    highTemp: {
+                        soil: "கடற்கரை வண்டல், சிவப்பு மணல் களிமண்",
+                            range: "32°C - 40°C",
+                            suitable: "மா, முந்திரி, கொய்யா",
+                            why: "அதிக வெப்பநிலை மற்றும் கடற்கரை ஈரப்பதம் காய் கட்டுதல், வளர்ச்சி மற்றும் முதிர்ச்சிக்கு உதவுகிறது",
+                            growth: "டிசம்பர்-மார்ச் மலரும், ஏப்ரல்-ஜூன் அறுவடை",
+                            fertilizer: "காய் தரத்திற்கு அதிக பொட்டாசியம் மற்றும் நுண்ணூட்டச்சத்துக்கள் (போரான், துத்தநாகம்)",
+                            irrigation: "நிலையான மண் ஈரப்பதத்தை பராமரிக்க சொட்டு பாசனம். மல்ச்சிங் பயனுள்ளது",
+                            disease: "மாங்காய் பழ ஈ",
+                            symptoms: "பழங்களில் முட்டைப்புழுக்கள், முதிர்ச்சியடையாத பழம் உதிர்தல், சாறு வடிதல்",
+                            prevention: "மெதில் யூஜினால் பொறிகள் @ 10/ஏக்கர் பயன்படுத்தவும். பழங்களை பையில் அடைக்கவும் அல்லது மலத்தியான் 50% EC தெளிக்கவும்"
+                    }
+                }
+            }
+
+            ,
+            "சென்னை": {
+
+                rainfall: 1400,
+                crops: {
+                    lowTemp: {
+                        soil: "மணல், மணல் களிமண்",
+                            range: "18°C - 25°C",
+                            suitable: "இலை காய்கறிகள் (பாலக்கு, கொத்தமல்லி), கேரட், முள்ளங்கி",
+                            why: "மணல் களிமண் வேர் ஊடுருவலுக்கு எளிதானது. குளிர்ந்த காலநிலை இலை காய்கறிகளில் பூப்பை தடுக்கிறது",
+                            growth: "நவம்பர் - பிப்ரவரி",
+                            fertilizer: "நைட்ரஜன் நிறைந்த உரங்கள் (எ.கா., இலை பச்சைகளுக்கு 100:50:50 NPK கிகி/ஹெக்டேர்)",
+                            irrigation: "ஈரப்பதத்தை பராமரிக்க அடிக்கடி மெல்லிய தெளிப்பு அல்லது சொட்டு பாசனம்",
+                            disease: "நாற்றங்கால் அழுகல்",
+                            symptoms: "மண் மட்டத்தில் தண்டுகளில் நீர் நிறைந்த புண்கள், நாற்றுகள் சரிவது",
+                            prevention: "நன்றாக வடிகால் செய்யப்பட்ட மண் ஊடகம் பயன்படுத்தவும். விதைகளை டிரைகோடெர்மா வைரிடே (4 கிராம்/கிகி விதை) கொண்டு சிகிச்சை செய்யவும்"
+                    }
+
+                    ,
+                    mediumTemp: {
+                        soil: "மணல், மணல் களிமண்",
+                            range: "25°C - 32°C",
+                            suitable: "குறுகிய கால நெல், தீவனப் பயிர்கள் (சோளம், மக்காச்சோளம்)",
+                            why: "விரைவாக வளரும் பயிர்களுக்கு பருவகால மழைநீரை பயன்படுத்துகிறது. மணல் மண் நன்றாக வடிகட்டும்",
+                            growth: "குருவை நெல்: செப்டம்பர் - டிசம்பர்",
+                            fertilizer: "சமநிலை NPK (100:50:50 கிகி/ஹெக்டேர்). மெதுவாக வெளியிடும் நைட்ரஜன் உரங்களை பயன்படுத்தவும்",
+                            irrigation: "பெரும்பாலும் மழை நீர் சார்ந்தது. மழை ஒழுங்கற்றதாக இருந்தால் கூடுதல் பாசனம்",
+                            disease: "நெல் உறை அழுகல்",
+                            symptoms: "இலை உறைகளில் ஓவல் அல்லது ஒழுங்கற்ற சாம்பல் நிற புள்ளிகள், நிரப்பப்படாத தானியங்கள்",
+                            prevention: "அதிக நைட்ரஜன் தவிர்க்கவும். வாலிடாமைசின் 3% L (2 மிலி/லிட்டர்) தெளிக்கவும்"
+                    }
+
+                    ,
+                    highTemp: {
+                        soil: "மணல், மணல் களிமண்",
+                            range: "32°C - 40°C",
+                            suitable: "தேங்காய், கொய்யா, முருங்கை",
+                            why: "நிலத்தடி நீரை அணுகக்கூடிய ஆழமான வேர்கள் கொண்ட மரங்கள் மற்றும் அதிக வெப்பநிலையை தாங்கக்கூடியவை",
+                            growth: "ஆண்டு முழுவதும் உற்பத்தி",
+                            fertilizer: "கரிம உரம் மற்றும் பொட்டாசியத்தின் வழக்கமான பயன்பாடு",
+                            irrigation: "ஆழமான வேர் வளர்ச்சியை ஊக்குவிக்க ஆழமான, அடிக்கடி அல்லாத பாசனம்",
+                            disease: "தேங்காய் புழு",
+                            symptoms: "காய்களில் மஞ்சள்-பழுப்பு பatches, காய் வளர்ச்சி குன்றியது",
+                            prevention: "பாதிக்கப்பட்ட கொத்துகளில் வெட்டெபிள் சல்பர் 80% WP (5கிராம்/லிட்டர்) தெளிக்கவும்"
+                    }
+                }
+            }
+
+            ,
+            "கோயம்புத்தூர்": {
+
+                rainfall: 700,
+                crops: {
+                    lowTemp: {
+                        soil: "கருமண் களிமண், சிவப்பு மணல், களிமண்",
+                            range: "18°C - 25°C",
+                            suitable: "மஞ்சள், வாழை, காய்கறிகள்",
+                            why: "மிதமான வெப்பநிலை மஞ்சள் கிழங்கு வளர்ச்சி மற்றும் வாழை தரத்திற்கு ஏற்றது",
+                            growth: "மஞ்சள்: மே - பிப்ரவரி (9 மாதங்கள்). வாழை: ஆண்டு முழுவதும்",
+                            fertilizer: "மஞ்சளுக்கு: அதிக நைட்ரஜன் மற்றும் பொட்டாசியம் (120:60:150 NPK கிகி/ஹெக்டேர்)",
+                            irrigation: "வாரத்திற்கு இரண்டு அல்லது மூன்று முறை சொட்டு பாசனம். ஈரப்பதத்தை பாதுகாக்க மல்ச்சிங்",
+                            disease: "மஞ்சள் கிழங்கு அழுகல்",
+                            symptoms: "இலைகள் மஞ்சளாகுதல், கிழங்குகள் மென்மையாக அழுகுதல்",
+                            prevention: "நடவு முன் கிழங்குகளை மேன்கோசெப் 75% WP (3கிராம்/லிட்டர்) கொண்டு சிகிச்சை செய்யவும்"
+                    }
+
+                    ,
+                    mediumTemp: {
+                        soil: "கருமண் களிமண், சிவப்பு மணல், களிமண்",
+                            range: "25°C - 32°C",
+                            suitable: "மரவள்ளி, மக்காச்சோளம், நிலக்கடலை",
+                            why: "வேர் நிலைநிறுத்தம் மற்றும் தானிய நிரப்புதலுக்கு நல்ல ஈரப்பதம். சிவப்பு மணல் மண் வடிகால் வசதி தருகிறது",
+                            growth: "ஜூன் - டிசம்பர் (மரவள்ளி), ஜூன் - செப்டம்பர் (மக்காச்சோளம்)",
+                            fertilizer: "மரவள்ளிக்கு: அதிக பொட்டாசியம் (100:100:150 NPK கிகி/ஹெக்டேர்)",
+                            irrigation: "பெரும்பாலும் மழை நீர் சார்ந்தது. வறட்சி காலங்கள் ஏற்பட்டால் உயிர்காக்கும் பாசனம் தரவும்",
+                            disease: "மரவள்ளி மொசைக் வைரஸ்",
+                            symptoms: "இலைகளில் புள்ளிகள் மற்றும் மொசைக் வடிவம், வளர்ச்சி குன்றியது",
+                            prevention: "நோயற்ற தண்டு கட்டைகளை பயன்படுத்தவும். பாதிக்கப்பட்ட தாவரங்களை அகற்றவும்"
+                    }
+
+                    ,
+                    highTemp: {
+                        soil: "கருமண் களிமண், சிவப்பு மணல், களிமண்",
+                            range: "32°C - 40°C",
+                            suitable: "பருத்தி, சோளம், கம்பு",
+                            why: "கருமண்ணின் ஈரப்பதம் தக்க வைப்பு இந்த கடினமான, வறட்சியை தாங்கும் பயிர்களை ஆதரிக்கிறது",
+                            growth: "ஏப்ரல் - ஆகஸ்ட்",
+                            fertilizer: "பருத்திக்கு: 80:40:40 NPK கிகி/ஹெக்டேர். தினை வகைகளுக்கு: 50:25:25 NPK கிகி/ஹெக்டேர்",
+                            irrigation: "சொட்டு பாசனம் மிகவும் திறமையானது",
+                            disease: "பருத்தி காய்புழு",
+                            symptoms: "மொட்டுகள் மற்றும் காய்களில் துளைகள்",
+                            prevention: "ஃபெரோமோன் பொறிகள் பயன்படுத்தவும், வேப்பெண்ணெய் அல்லது எமாமெக்டின் பென்சோயேட் தெளிக்கவும்"
+                    }
+                }
+            }
+
+            ,
+            "கடலூர்": {
+
+                rainfall: 1400,
+                crops: {
+                    lowTemp: {
+                        soil: "கடற்கரை வண்டல், களிமண், மணல்",
+                            range: "18°C - 25°C",
+                            suitable: "பருப்பு வகைகள் (உளுந்து, பாசிப்பயிர்), காய்கறிகள்",
+                            why: "மிதமான வெப்பநிலை மற்றும் எஞ்சிய மண் ஈரப்பதம் பருப்பு சாகுபடிக்கு ஏற்றது",
+                            growth: "நவம்பர் - பிப்ரவரி",
+                            fertilizer: "பருப்பு வகைகளுக்கு: 25:50:25 கிகி NPK/ஹெக்டேர் + ரைசோபியம் கலாச்சை",
+                            irrigation: "2-3 மெல்லிய பாசனம். காய்கறிகளுக்கு சொட்டு பாசனம்",
+                            disease: "பருப்பு வகைகளில் பவுடரி துரு",
+                            symptoms: "இலைகள் மற்றும் தண்டுகளில் வெள்ளை பவுடர் பatches",
+                            prevention: "வெட்டெபிள் சல்பர் 80% WP (3கிராம்/லிட்டர்) அல்லது கார்பெண்டாசிம் தெளிக்கவும்"
+                    }
+
+                    ,
+                    mediumTemp: {
+                        soil: "கடற்கரை வண்டல், களிமண், மணல்",
+                            range: "25°C - 32°C",
+                            suitable: "நெல், கரும்பு",
+                            why: "கனமான பருவமழை வளமான வண்டல் மண்ணில் நீர் தேவை கொண்ட பயிர்களுக்கு Ample நீர் வழங்குகிறது",
+                            growth: "சம்பா நெல்: ஆகஸ்ட் - ஜனவரி. கரும்பு: ஆண்டு முழுவதும்",
+                            fertilizer: "நெல்லுக்கு: 120:50:50 கிகி NPK/ஹெக்டேர். கரும்புக்கு: 275:60:115 கிகி NPK/ஹெக்டேர்",
+                            irrigation: "முக்கியமாக மழை நீர் சார்ந்தது. களிமண் மண்ணில் சரியான வடிகால் உறுதி செய்யவும்",
+                            disease: "நெல் பிளாஸ்ட்",
+                            symptoms: "இலைகளில் வைர வடிவ புள்ளிகள், கழுத்து அழுகல்",
+                            prevention: "எதிர்ப்பு வகைகளை பயன்படுத்தவும், அதிக நைட்ரஜன் தவிர்க்கவும், டிரைசைக்ளசோல் தெளிக்கவும்"
+                    }
+
+                    ,
+                    highTemp: {
+                        soil: "கடற்கரை வண்டல், களிமண், மணல்",
+                            range: "32°C - 40°C",
+                            suitable: "முந்திரி, மா, நிலக்கடலை",
+                            why: "வெப்பத்தை தாங்கும் பயிர்கள் கடற்கரை நிலைமைகளுக்கு நன்கு பொருந்துகின்றன",
+                            growth: "முந்திரி மலரும் (டிசம்பர்-மார்ச்), காய் வளர்ச்சி (மார்ச்-மே)",
+                            fertilizer: "முந்திரிக்கு: 500:125:125 கிராம் NPK/மரம். நிலக்கடலைக்கு: 20:60:40 கிகி NPK/ஹெக்டேர் + ஜிப்சம்",
+                            irrigation: "பழத் தோட்டங்களுக்கு உயிர்காக்கும் பாசனம். நிலக்கடலைக்கு சொட்டு பாசனம்",
+                            disease: "முந்திரியில் தேய் கொசு பிழை",
+                            symptoms: "மஞ்சரிகளில் கரி பூஞ்சை, மலர் மற்றும் காய் கலைதல்",
+                            prevention: "தோட்டங்களை கண்காணிக்கவும், மலரும் நேரத்தில் மோனோகுரோட்டோஃபாஸ் 36% SL தெளிக்கவும்"
+                    }
+                }
+            }
+
+            ,
+            "தர்மபுரி": {
+
+                rainfall: 900,
+                crops: {
+                    lowTemp: {
+                        soil: "சிவப்பு மணல் களிமண்",
+                            range: "18°C - 25°C",
+                            suitable: "சோளம், மக்காச்சோளம், கடலை",
+                            why: "தானிய நிரப்புதல் மற்றும் முதிர்ச்சிக்கு ஏற்ற குளிர், வறண்ட காலநிலை",
+                            growth: "நவம்பர் - பிப்ரவரி",
+                            fertilizer: "சோளத்திற்கு: 80:40:40 கிகி NPK/ஹெக்டேர். கடலைக்கு: 25:75:25 கிகி NPK/ஹெக்டேர்",
+                            irrigation: "முக்கியமான நிலைகளில் 1-2 பாசனம்",
+                            disease: "சோளத்தில் தானிய பூஞ்சை",
+                            symptoms: "தானியங்களில் பூஞ்சை தோற்றம், நிறம் மாறுதல்",
+                            prevention: "எதிர்ப்பு வகைகளை பயன்படுத்தவும், முதிர்ச்சியடைந்த பின் உடனடியாக அறுவடை செய்யவும்"
+                    }
+
+                    ,
+                    mediumTemp: {
+                        soil: "சிவப்பு மணல் களிமண்",
+                            range: "25°C - 32°C",
+                            suitable: "தக்காளி, வெங்காயம், சோளம்",
+                            why: "மழை நாற்று நடவு மற்றும் நிலைநிறுத்தத்திற்கு உதவுகிறது. சிவப்பு மணல் களிமண் வடிகால் வசதி தருகிறது",
+                            growth: "செப்டம்பர் - டிசம்பர்",
+                            fertilizer: "தக்காளிக்கு: 150:100:100 கிகி NPK/ஹெக்டேர். வெங்காயத்திற்கு: 120:60:60 கிகி NPK/ஹெக்டேர்",
+                            irrigation: "மழை நீர் சார்ந்த நிலைநிறுத்தம் கூடுதல் சொட்டு பாசனத்துடன்",
+                            disease: "தக்காளி தாமதமான ப்ளைட்",
+                            symptoms: "இலைகளில் நீர் நிறைந்த புண்கள், வெள்ளை பூஞ்சை, காய் அழுகல்",
+                            prevention: "மேன்கோசெப் 75% WP (2கிராம்/லிட்டர்) அல்லது மெட்டாலாக்சில் 8% + மேன்கோசெப் 64% WP தெளிக்கவும்"
+                    }
+
+                    ,
+                    highTemp: {
+                        soil: "சிவப்பு மணல் களிமண்",
+                            range: "32°C - 40°C",
+                            suitable: "மா, ராகி",
+                            why: "மா மரங்கள் ஆழமான நீரை அணுகும். ராகி மிகவும் வறட்சியை தாங்கும்",
+                            growth: "மா அறுவடை (ஏப்ரல்-ஜூன்). ராகி: ஏப்ரல் - ஜூலை",
+                            fertilizer: "மாவுக்கு: 900:250:900 கிராம் NPK/மரம்/ஆண்டு. ராகிக்கு: 50:40:40 கிகி NPK/ஹெக்டேர்",
+                            irrigation: "மாவுக்கு சொட்டு பாசனம். ராகிக்கு 2-3 பாசனம் தேவை",
+                            disease: "மா அந்த்ராக்னோஸ்",
+                            symptoms: "இலைகள், மலர்கள், பழங்களில் கருப்பு புள்ளிகள்; பழ அழுகல்",
+                            prevention: "காற்று சுழற்சிக்கு கிளைகளை கத்தரிக்கவும், காப்பர் ஆக்சிக்ளோரைடு 50% WP (3கிராம்/லிட்டர்) தெளிக்கவும்"
+                    }
+                }
+            }
+
+            ,
+            "திண்டுக்கல்": {
+
+                rainfall: 850,
+                crops: {
+                    lowTemp: {
+                        soil: "கருமண், சிவப்பு களிமண், மணல்",
+                            range: "18°C - 25°C",
+                            suitable: "வாழை, மலர்கள் (சாமந்தி, சrysanthemum)",
+                            why: "பனி இல்லாத குளிர்காலம் வாழை கொத்து வளர்ச்சி மற்றும் மலர் தரத்திற்கு சிறந்தது",
+                            growth: "வாழை: ஆண்டு முழுவதும். மலர்கள்: நவம்பர் - பிப்ரவரி",
+                            fertilizer: "வாழைக்கு: 200:100:300 கிராம் NPK/தாவரம். மலர்களுக்கு: 120:180:120 கிகி NPK/ஹெக்டேர்",
+                            irrigation: "வழக்கமான சொட்டு பாசனம். ஈரப்பதத்தை பாதுகாக்க மல்ச்சிங்",
+                            disease: "வாழை சிகாடோகா இலைப்புள்ளி",
+                            symptoms: "மஞ்சள் கோடுகள் கருப்பு புள்ளிகளாக மாறுதல், விளைச்சல் குறைதல்",
+                            prevention: "பாதிக்கப்பட்ட இலைகளை அகற்றவும், குளோரோதலோனில் 75% WP (2கிராம்/லிட்டர்) தெளிக்கவும்"
+                    }
+
+                    ,
+                    mediumTemp: {
+                        soil: "கருமண், சிவப்பு களிமண், மணல்",
+                            range: "25°C - 32°C",
+                            suitable: "நெல், தினை வகைகள் (கம்பு, தினை)",
+                            why: "வடகிழக்கு பருவமழையை பயன்படுத்துகிறது. பல்வேறு மண் வகைகள் வெவ்வேறு தினை வகைகளை ஆதரிக்கின்றன",
+                            growth: "அக்டோபர் - ஜனவரி",
+                            fertilizer: "நெல்லுக்கு: 120:50:50 கிகி NPK/ஹெக்டேர். தினை வகைகளுக்கு: 40:30:30 கிகி NPK/ஹெக்டேர்",
+                            irrigation: "மழை நீர் சார்ந்தது கூடுதல் பாசனத்துடன்",
+                            disease: "நெல் தண்டு துளைப்பான்",
+                            symptoms: "நாற்றுகளில் 'இறந்த இதயம்', தலைப்பகுதியில் 'வெள்ளை காது'",
+                            prevention: "ஒளி பொறிகள் பயன்படுத்தவும், கார்ட்டாப் ஹைட்ரோகுளோரைடு தெளிக்கவும்"
+                    }
+
+                    ,
+                    highTemp: {
+                        soil: "கருமண், சிவப்பு களிமண், மணல்",
+                            range: "32°C - 40°C",
+                            suitable: "திராட்சை, கொய்யா",
+                            why: "திராட்சைக்கு கருமண் ஈரப்பதத்தை தக்க வைக்கிறது. வெப்பமான, வறண்ட காலநிலை பூஞ்சை நோய்களை குறைக்கிறது",
+                            growth: "ஏப்ரலில் கத்தரித்தல், ஜூன்-ஜூலையில் அறுவடை",
+                            fertilizer: "திராட்சைக்கு: 800:500:1000 கிராம் NPK/வேலி/ஆண்டு. அதிக பொட்டாசியம் முக்கியம்",
+                            irrigation: "சொட்டு பாசனம் அத்தியாவசியம். கட்டுப்படுத்தப்பட்ட பற்றாக்குறை பாசனம் தரத்தை மேம்படுத்துகிறது",
+                            disease: "திராட்சை பவுடரி துரு",
+                            symptoms: "இலைகள் மற்றும் பெர்ரிகளில் வெள்ளை பவுடர் வளர்ச்சி, பெர்ரி வெடித்தல்",
+                            prevention: "வெட்டெபிள் சல்பர் (3கிராம்/லிட்டர்) அல்லது டைனோகேப் 48% EC (1மிலி/லிட்டர்) தெளிக்கவும்"
+                    }
+                }
+            }
+
+            ,
+            "ஈரோடு": {
+
+                rainfall: 700,
+                crops: {
+                    lowTemp: {
+                        soil: "கருமண், வண்டல், சிவப்பு",
+                            range: "18°C - 25°C",
+                            suitable: "வாழை, தேங்காய், காய்கறிகள்",
+                            why: "மிதமான குளிர்காலம் வாழை மற்றும் தேங்காயில் காய் வளர்ச்சிக்கு ஏற்றது",
+                            growth: "ஆண்டு முழுவதும், குளிர்காலத்தில் தரம் அதிகம்",
+                            fertilizer: "வாழைக்கு: 200:100:300 கிராம் NPK/தாவரம்",
+                            irrigation: "வழக்கமான சொட்டு பாசனம். மல்ச்சிங் பயனுள்ளது",
+                            disease: "மஞ்சள் கிழங்கு அழுகல்",
+                            symptoms: "இலைகள் மஞ்சளாகுதல், கிழங்குகள் மென்மையாக அழுகுதல்",
+                            prevention: "நடவு முன் கிழங்குகளை மேன்கோசெப் கொண்டு சிகிச்சை செய்யவும், நல்ல வடிகால் உறுதி செய்யவும்"
+                    }
+
+                    ,
+                    mediumTemp: {
+                        soil: "கருமண், வண்டல், சிவப்பு",
+                            range: "25°C - 32°C",
+                            suitable: "நெல், பருப்பு வகைகள், பருத்தி",
+                            why: "தென்மேற்கு பருவமழை ஈரப்பதத்தை வழங்குகிறது. பருத்திக்கு கருமண் ஏற்றது",
+                            growth: "குருவை நெல்: ஜூன் - செப்டம்பர். பருத்தி: ஆகஸ்ட் - டிசம்பர்",
+                            fertilizer: "நெல்லுக்கு: 100:50:50 கிகி NPK/ஹெக்டேர். பருத்திக்கு: 80:40:40 கிகி NPK/ஹெக்டேர்",
+                            irrigation: "நிலைநிறுத்தத்திற்கு மழை நீர் சார்ந்தது, பருத்திக்கு கூடுதல்",
+                            disease: "பருத்தி இலை சிவப்பாதல்",
+                            symptoms: "நீர் அழுத்தம் மற்றும் ஊட்டச்சத்து சமநிலையின்மை காரணமாக இலைகள் சிவப்பாதல்",
+                            prevention: "நேரத்தில் பாசனம் உறுதி செய்யவும், பொட்டாசியம் மற்றும் நுண்ணூட்டச்சத்துக்கள் பயன்படுத்தவும்"
+                    }
+
+                    ,
+                    highTemp: {
+                        soil: "கருமண், வண்டல், சிவப்பு",
+                            range: "32°C - 40°C",
+                            suitable: "மஞ்சள், கரும்பு",
+                            why: "கோடை வெப்பம் தீவிர தழை வளர்ச்சியை ஊக்குவிக்கிறது. வளமான மண் ஈரப்பதத்தை தக்க வைக்கிறது",
+                            growth: "ஏப்ரல்-மே மாதங்களில் மஞ்சள் நடவு. கரும்பு: 12-மாத சுழற்சி",
+                            fertilizer: "மஞ்சளுக்கு: 120:60:150 கிகி NPK/ஹெக்டேர். கரும்புக்கு: 275:60:115 கிகி NPK/ஹெக்டேர்",
+                            irrigation: "சொட்டு பாசனம் மிகவும் பயனுள்ளது, கிழங்கு அழுகலை தடுக்கிறது",
+                            disease: "கரும்பு பூஞ்சை",
+                            symptoms: "தண்டில் இருந்து நீண்ட, கருப்பு சவட்டு போன்ற கட்டமைப்பு வெளியேறுதல்",
+                            prevention: "நோயற்ற கட்டைகளை பயன்படுத்தவும், நடவு முன் கட்டைகளை கார்பெண்டாசிம் கொண்டு சிகிச்சை செய்யவும்"
+                    }
+                }
+            }
+
+            ,
+            "கள்ளக்குறிச்சி": {
+
+                rainfall: 1100,
+                crops: {
+                    lowTemp: {
+                        soil: "சிவப்பு களிமண், களிமண் களிமண்",
+                            range: "18°C - 25°C",
+                            suitable: "பருப்பு வகைகள் (உளுந்து, பாசிப்பயிர்), காய்கறிகள்",
+                            why: "பருவமழைக்கு பின் எஞ்சிய மண் ஈரப்பதம் குறுகிய கால பயிர்களை ஆதரிக்கிறது",
+                            growth: "நவம்பர் - பிப்ரவரி",
+                            fertilizer: "பருப்பு வகைகளுக்கு: 25:50:25 கிகி NPK/ஹெக்டேர் + ரைசோபியம் கலாச்சை",
+                            irrigation: "தேவைப்பட்டால் 1-2 மெல்லிய பாசனம்",
+                            disease: "பருப்பு வகைகளில் காய்புழு",
+                            symptoms: "காய்களில் துளைகள், விதைகளை குட்டிகள் உண்ணுதல்",
+                            prevention: "NSKE (5%) அல்லது குவினால்ஃபாஸ் 25% EC தெளிக்கவும்"
+                    }
+
+                    ,
+                    mediumTemp: {
+                        soil: "சிவப்பு களிமண், களிமண் களிமண்",
+                            range: "25°C - 32°C",
+                            suitable: "நெல், நிலக்கடலை, பருப்பு வகைகள்",
+                            why: "முதன்மை பயிர் பருவம். கன மழை நீர் தேவைகளை பூர்த்தி செய்கிறது",
+                            growth: "சம்பா நெல்: ஆகஸ்ட் - ஜனவரி. நிலக்கடலை: செப்டம்பர் - டிசம்பர்",
+                            fertilizer: "நெல்லுக்கு: 120:50:50 கிகி NPK/ஹெக்டேர். நிலக்கடலைக்கு: 20:60:40 கிகி NPK/ஹெக்டேர் + ஜிப்சம்",
+                            irrigation: "பெரும்பாலும் மழை நீர் சார்ந்தது. களிமண் மண்ணில் வடிகால் உறுதி செய்யவும்",
+                            disease: "நெல் பழுப்பு புள்ளி",
+                            symptoms: "இலைகள் மற்றும் தானியங்களில் ஓவல் பழுப்பு புள்ளிகள், 'அழுக்கு மஞ்சரி' தோற்றம்",
+                            prevention: "ஆரோக்கியமான விதைகளை பயன்படுத்தவும், மேன்கோசெப் 75% WP (2கிராம்/லிட்டர்) தெளிக்கவும்"
+                    }
+
+                    ,
+                    highTemp: {
+                        soil: "சிவப்பு களிமண், களிமண் களிமண்",
+                            range: "32°C - 40°C",
+                            suitable: "கரும்பு, மா, முந்திரி",
+                            why: "நிலைநாட்டப்பட்ட பயிர்கள் எஞ்சிய மண் ஈரப்பதத்தை பயன்படுத்தி வெப்பத்தை தாங்குகின்றன",
+                            growth: "கரும்பு: 12-மாத சுழற்சி. மா: அறுவடை (ஏப்ரல்-ஜூன்)",
+                            fertilizer: "கரும்புக்கு: 275:60:115 கிகி NPK/ஹெக்டேர். மாவுக்கு: 900:250:900 கிராம் NPK/மரம்/ஆண்டு",
+                            irrigation: "சொட்டு பாசனம் அத்தியாவசியம். கரும்புக்கு அடிக்கடி பாசனம் தேவை",
+                            disease: "கரும்பு சிவப்பு அழுகல்",
+                            symptoms: "வெள்ளை பatches உடன் உள் திசுவின் சிவப்பாதல், வாடுதல்",
+                            prevention: "நோயற்ற கட்டைகளை பயன்படுத்தவும், பாதிக்கப்பட்ட வயல்களில் மீள் சாகுபடி தவிர்க்கவும்"
+                    }
+                }
+            }
+
+            ,
+            "காஞ்சிபுரம்": {
+
+                rainfall: 1200,
+                crops: {
+                    lowTemp: {
+                        soil: "கடற்கரை வண்டல், சிவப்பு மணல்",
+                            range: "18°C - 25°C",
+                            suitable: "மலர்கள் (மல்லி, சம்பங்கி)",
+                            why: "குளிர்ந்த காலநிலை மலரின் நறுமணம் மற்றும் தரத்தை மேம்படுத்துகிறது",
+                            growth: "நவம்பர் - மார்ச்",
+                            fertilizer: "அதிக பாஸ்பரஸ் (எ.கா., மல்லிக்கு 120:180:120 கிகி NPK/ஹெக்டேர்)",
+                            irrigation: "இலைகளை உலர வைக்க சொட்டு பாசனம்",
+                            disease: "மல்லியில் மொட்டு புழு",
+                            symptoms: "மலர் மொட்டுகளை உண்ணுதல், வலை கட்டுதல்",
+                            prevention: "டைக்ளோர்வாஸ் 76% EC (0.5 மிலி/லிட்டர்) தெளிக்கவும்"
+                    }
+
+                    ,
+                    mediumTemp: {
+                        soil: "கடற்கரை வண்டல், சிவப்பு மணல்",
+                            range: "25°C - 32°C",
+                            suitable: "நெல், நிலக்கடலை",
+                            why: "வண்டல் சமவெளிகளுக்கு ஏற்றது. கன மழை நெல்லின் நீர் தேவையை பூர்த்தி செய்கிறது",
+                            growth: "சம்பா நெல்: ஆகஸ்ட் - ஜனவரி",
+                            fertilizer: "நெல்லுக்கு: 120:50:50 கிகி NPK/ஹெக்டேர். ஜிங்க் சல்பேட் பயன்படுத்தவும்",
+                            irrigation: "முக்கியமாக மழை நீர் சார்ந்தது",
+                            disease: "நெல் துங்க்ரோ வைரஸ்",
+                            symptoms: "வளர்ச்சி குன்றியது, மஞ்சள்-ஆரஞ்சு இலை நிறம் மாற்றம்",
+                            prevention: "பச்சை இலை ஈ பரப்பிகளை கட்டுப்படுத்தவும், எதிர்ப்பு வகைகளை பயன்படுத்தவும்"
+                    }
+
+                    ,
+                    highTemp: {
+                        soil: "கடற்கரை வண்டல், சிவப்பு மணல்",
+                            range: "32°C - 40°C",
+                            suitable: "சவுக்கு, தேங்காய்",
+                            why: "கடற்கரை வெப்பம் மற்றும் உப்பு நிலைமைகளை தாங்கும்",
+                            growth: "ஆண்டு முழுவதும்",
+                            fertilizer: "சவுக்குக்கு: 50:25:25 கிராம் NPK/மரம்",
+                            irrigation: "இளம் மரங்களுக்கு உயிர்காக்கும் பாசனம்",
+                            disease: "தேங்காயில் தண்டு இரத்தப்போக்கு",
+                            symptoms: "தண்டு வெடிப்புகளில் from சிவப்பு-பழுப்பு திரவம் வடிதல்",
+                            prevention: "போர்டோ பேஸ்ட் பயன்படுத்தவும், இயந்திர காயம் தவிர்க்கவும்"
+                    }
+                }
+            }
+
+            ,
+            "கன்னியாகுமாரி": {
+
+                rainfall: 1500,
+                crops: {
+                    lowTemp: {
+                        soil: "லேட்டரைட், வண்டல்",
+                            range: "18°C - 25°C",
+                            suitable: "கிராம்பு, ஜாதிக்காய்",
+                            why: "தனித்துவமான ஈரப்பதமான, வெப்பமண்டல காலநிலை உயர் மதிப்பு மசாலாப் பொருட்களுக்கு சிறந்தது",
+                            growth: "ஆண்டு முழுவதும், மழையால் பாதிக்கப்பட்ட மலரும்",
+                            fertilizer: "கிராம்புக்கு: 300:100:200 கிராம் NPK/மரம்/ஆண்டு. அதிக கரிமப் பொருள்",
+                            irrigation: "மல்ச் மற்றும் பாசனத்துடன் மண் ஈரப்பதத்தை பராமரிக்கவும்",
+                            disease: "கிராம்பு தளிர் துளைப்பான்",
+                            symptoms: "வாடும் தளிர்கள், துளை துளைகள்",
+                            prevention: "பாதிக்கப்பட்ட தளிர்களை கத்தரித்து அழிக்கவும், மோனோகுரோட்டோஃபாஸ் தெளிக்கவும்"
+                    }
+
+                    ,
+                    mediumTemp: {
+                        soil: "லேட்டரைட், வண்டல்",
+                            range: "25°C - 32°C",
+                            suitable: "நெல், மரவள்ளி",
+                            why: "இரண்டு பருவமழைகள் இரண்டு நெல் பயிர்களை அனுமதிக்கின்றன. லேட்டரைட் மண் நன்றாக வடிகட்டும்",
+                            growth: "விருப்பு (ஏப்ரல்-செப்டம்பர்) & முண்டகன் (செப்டம்பர்-ஜனவரி) நெல்",
+                            fertilizer: "நெல்லுக்கு: ஒரு பருவத்திற்கு 100:50:50 கிகி NPK/ஹெக்டேர்",
+                            irrigation: "பெரும்பாலும் மழை நீர் சார்ந்தது",
+                            disease: "மரவள்ளி மொசைக் வைரஸ்",
+                            symptoms: "இலை மொசைக், வளர்ச்சி குன்றியது",
+                            prevention: "நோயற்ற கட்டைகளை பயன்படுத்தவும்"
+                    }
+
+                    ,
+                    highTemp: {
+                        soil: "லேட்டரைட், வண்டல்",
+                            range: "32°C - 40°C",
+                            suitable: "ரப்பர், வாழை",
+                            why: "அதிக ஈரப்பதம் மற்றும் பரவலான மழை ரப்பர் லேடெக்ஸ் மற்றும் வாழைக்கு ஏற்றது",
+                            growth: "ஆண்டு முழுவதும்",
+                            fertilizer: "ரப்பருக்கு: 300:100:200 கிராம் NPK/மரம்/ஆண்டு",
+                            irrigation: "வறட்சி காலங்களில் சொட்டு பாசனம்",
+                            disease: "வாழை பஞ்சி டாப் வைரஸ்",
+                            symptoms: "இலைகளில் கரும்பச்சை கோடுகள், வளர்ச்சி குன்றியது",
+                            prevention: "வைரஸ் இல்லாத கன்றுகளை பயன்படுத்தவும், பாதிக்கப்பட்ட தாவரங்களை அகற்றவும்"
+                    }
+                }
+            }
+
+            ,
+            "கரூர்": {
+
+                rainfall: 700,
+                crops: {
+                    lowTemp: {
+                        soil: "கருமண், சிவப்பு மணல், களிமண் களிமண்",
+                            range: "18°C - 25°C",
+                            suitable: "வாழை, பருப்பு வகைகள்",
+                            why: "வாழை கொத்து வளர்ச்சிக்கு மிதமான குளிர்காலம்",
+                            growth: "நவம்பர் - பிப்ரவரி",
+                            fertilizer: "வாழைக்கு: 200:100:300 கிராம் NPK/தாவரம்",
+                            irrigation: "வழக்கமான சொட்டு பாசனம்",
+                            disease: "வாழை சிகாடோகா",
+                            symptoms: "இலை புள்ளிகள், விளைச்சல் குறைதல்",
+                            prevention: "பாதிக்கப்பட்ட இலைகளை அகற்றவும், குளோரோதலோனில் தெளிக்கவும்"
+                    }
+
+                    ,
+                    mediumTemp: {
+                        soil: "கருமண், சிவப்பு மணல், களிமண் களிமண்",
+                            range: "25°C - 32°C",
+                            suitable: "நெல், கரும்பு",
+                            why: "நீர் தீவிர பயிர்களுக்கு பருவமழையை பயன்படுத்துகிறது",
+                            growth: "சம்பா நெல்: ஆகஸ்ட் - ஜனவரி",
+                            fertilizer: "நெல்லுக்கு: 120:50:50 கிகி NPK/ஹெக்டேர்",
+                            irrigation: "மழை நீர் சார்ந்தது கூடுதல் பாசனத்துடன்",
+                            disease: "கரும்பு மீலிபக்",
+                            symptoms: "கரும்புகளில் வெள்ளை மெழுகு நிறை, கரி பூஞ்சை",
+                            prevention: "கிரிப்டோலேமஸ் ladybird வண்டு போன்ற உயிரியல் கட்டுப்பாட்டு முகவர்களை வெளியிடவும்"
+                    }
+
+                    ,
+                    highTemp: {
+                        soil: "கருமண், சிவப்பு மணல், களிமண் களிமண்",
+                            range: "32°C - 40°C",
+                            suitable: "பருத்தி, மரவள்ளி",
+                            why: "பருத்திக்கு கருமண் ஏற்றது. மரவள்ளி வறட்சியை தாங்கும்",
+                            growth: "பருத்தி: ஏப்ரல் - ஆகஸ்ட். மரவள்ளி: ஆண்டு முழுவதும்",
+                            fertilizer: "பருத்திக்கு: 80:40:40 கிகி NPK/ஹெக்டேர். மரவள்ளிக்கு: 100:100:150 கிகி NPK/ஹெக்டேர்",
+                            irrigation: "சொட்டு பாசனம் முக்கியம்",
+                            disease: "பருத்தி இலை ரோலர்",
+                            symptoms: "இலைகள் மடிந்து உண்ணப்படுதல்",
+                            prevention: "குவினால்ஃபாஸ் 25% EC தெளிக்கவும்"
+                    }
+                }
+            }
+
+            ,
+            "கிருஷ்ணகிரி": {
+
+                rainfall: 830,
+                crops: {
+                    lowTemp: {
+                        soil: "சிவப்பு களிமண், கருமண், மணல்",
+                            range: "18°C - 25°C",
+                            suitable: "மலர்கள், காய்கறிகள்",
+                            why: "உயர் தர மலர்கள் மற்றும் காய்கறிகளுக்கு ஏற்ற காலநிலை",
+                            growth: "நவம்பர் - மார்ச்",
+                            fertilizer: "சாமந்திக்கு: 120:180:120 கிகி NPK/ஹெக்டேர்",
+                            irrigation: "சொட்டு பாசனம்",
+                            disease: "நாற்றங்கால் அழுகல்",
+                            symptoms: "நாற்று சரிவு",
+                            prevention: "டிரைகோடெர்மா சிகிச்சை செய்யப்பட்ட விதைகளை பயன்படுத்தவும்"
+                    }
+
+                    ,
+                    mediumTemp: {
+                        soil: "சிவப்பு களிமண், கருமண், மணல்",
+                            range: "25°C - 32°C",
+                            suitable: "தக்காளி, வெங்காயம், மக்காச்சோளம்",
+                            why: "மழை நாற்று நடவுக்கு உதவுகிறது",
+                            growth: "செப்டம்பர் - டிசம்பர்",
+                            fertilizer: "வெங்காயத்திற்கு: 120:60:60 கிகி NPK/ஹெக்டேர்",
+                            irrigation: "கூடுதல் சொட்டு பாசனம்",
+                            disease: "தக்காளி இலை சுருள் வைரஸ்",
+                            symptoms: "இலை சுருண்டல், வளர்ச்சி குன்றியது",
+                            prevention: "எதிர்ப்பு வகைகளை பயன்படுத்தவும், வெள்ளை ஈக்களை கட்டுப்படுத்தவும்"
+                    }
+
+                    ,
+                    highTemp: {
+                        soil: "சிவப்பு களிமண், கருமண், மணல்",
+                            range: "32°C - 40°C",
+                            suitable: "மா, தக்காளி, ராகி",
+                            why: "மாவட்டம் மா மையம். ராகி வறட்சியை தாங்கும்",
+                            growth: "மா அறுவடை (ஏப்ரல்-ஜூன்). ராகி: ஏப்ரல் - ஜூலை",
+                            fertilizer: "மாவுக்கு: 900:250:900 கிராம் NPK/மரம்/ஆண்டு",
+                            irrigation: "மா மற்றும் தக்காளிக்கு சொட்டு பாசனம்",
+                            disease: "மாங்காய் பழ ஈ",
+                            symptoms: "பழங்களில் முட்டைப்புழுக்கள்",
+                            prevention: "மெதில் யூஜினால் பொறிகள் பயன்படுத்தவும்"
+                    }
+                }
+            }
+
+            ,
+            "மதுரை": {
+
+                rainfall: 850,
+                crops: {
+                    lowTemp: {
+                        soil: "கருமண், சிவப்பு களிமண், மணல்",
+                            range: "18°C - 25°C",
+                            suitable: "வாழை, கொய்யா, காய்கறிகள்",
+                            why: "பனி இல்லாத குளிர்காலம் காய் மற்றும் காய்கறி தரத்திற்கு",
+                            growth: "நவம்பர் - மார்ச்",
+                            fertilizer: "வாழைக்கு: 200:100:300 கிராம் NPK/தாவரம்",
+                            irrigation: "வழக்கமான சொட்டு பாசனம்",
+                            disease: "வாழை பனாமா வில்ட்",
+                            symptoms: "மஞ்சளாகும் இலைகள், நாளம் வழியான நிறம் மாற்றம்",
+                            prevention: "நோயற்ற கன்றுகளை பயன்படுத்தவும், பயிர் சுழற்சி பயிற்சி செய்யவும்"
+                    }
+
+                    ,
+                    mediumTemp: {
+                        soil: "கருமண், சிவப்பு களிமண், மணல்",
+                            range: "25°C - 32°C",
+                            suitable: "நெல், தினை, பருப்பு வகைகள்",
+                            why: "பருவமழையை பயன்படுத்தும் முக்கிய பயிர் பருவம்",
+                            growth: "அக்டோபர் - ஜனவரி",
+                            fertilizer: "நெல்லுக்கு: 120:50:50 கிகி NPK/ஹெக்டேர்",
+                            irrigation: "மழை நீர் சார்ந்தது",
+                            disease: "நெல் இலை மடிப்புப்புழு",
+                            symptoms: "மடிக்கப்பட்ட இலைகள்",
+                            prevention: "கார்ட்டாப் ஹைட்ரோகுளோரைடு தெளிக்கவும்"
+                    }
+
+                    ,
+                    highTemp: {
+                        soil: "கருமண், சிவப்பு களிமண், மணல்",
+                            range: "32°C - 40°C",
+                            suitable: "மிளகாய், பருத்தி, மா",
+                            why: "வெப்பத்தை தாங்கும் பயிர்கள். பருத்திக்கு கருமண் நல்லது",
+                            growth: "மிளகாய்: பிப்ரவரி - ஜூன். பருத்தி: ஏப்ரல் - ஆகஸ்ட்",
+                            fertilizer: "மிளகாய்க்கு: 120:100:100 கிகி NPK/ஹெக்டேர்",
+                            irrigation: "சொட்டு பாசனம் அத்தியாவசியம்",
+                            disease: "மிளகாய் திரிப்ஸ்",
+                            symptoms: "இலைகளில் வெள்ளி கோடுகள், சிதைந்த வளர்ச்சி",
+                            prevention: "ஃபிப்ரோனில் 5% SC தெளிக்கவும்"
+                    }
+                }
+            }
+
+            ,
+            "மயிலாடுதுறை": {
+
+                rainfall: 1200,
+                crops: {
+                    lowTemp: {
+                        soil: "டெல்டா வண்டல், களிமண்",
+                            range: "18°C - 25°C",
+                            suitable: "வாழை, வெற்றிலை, தேங்காய்",
+                            why: "மிதமான குளிர்காலம் மற்றும் அதிக ஈரப்பதம் உயர் மதிப்பு பயிர்களுக்கு சிறந்தது",
+                            growth: "ஆண்டு முழுவதும்",
+                            fertilizer: "வாழைக்கு: 200:100:300 கிராம் NPK/தாவரம்",
+                            irrigation: "வழக்கமான சொட்டு அல்லது வெள்ளப் பாசனம்",
+                            disease: "வாழை சிகாடோகா இலைப்புள்ளி",
+                            symptoms: "மஞ்சள் கோடுகள் கருப்பு புள்ளிகளாக மாறுதல்",
+                            prevention: "பாதிக்கப்பட்ட இலைகளை அகற்றவும், குளோரோதலோனில் தெளிக்கவும்"
+                    }
+
+                    ,
+                    mediumTemp: {
+                        soil: "டெல்டா வண்டல், களிமண்",
+                            range: "25°C - 32°C",
+                            suitable: "நெல், கரும்பு",
+                            why: "காவேரி டெல்டாவின் இதயம். கனமான பருவமழை நெல்லுக்கு ஏற்றது",
+                            growth: "சம்பா நெல்: ஆகஸ்ட் - ஜனவரி",
+                            fertilizer: "நெல்லுக்கு: 120:50:50 கிகி NPK/ஹெக்டேர். ஜிங்க் சல்பேட் பயன்படுத்தவும்",
+                            irrigation: "கால்வாய் மற்றும் மழை நீர் சார்ந்தது. வடிகால் உறுதி செய்யவும்",
+                            disease: "நெல் உறை அழுகல்",
+                            symptoms: "இலை உறைகளில் ஓவல் புள்ளிகள், நிரப்பப்படாத தானியங்கள்",
+                            prevention: "அடர்த்தியான நடவு தவிர்க்கவும், வாலிடாமைசின் தெளிக்கவும்"
+                    }
+
+                    ,
+                    highTemp: {
+                        soil: "டெல்டா வண்டல், களிமண்",
+                            range: "32°C - 40°C",
+                            suitable: "உளுந்து, பாசிப்பயிர், எள்ளு",
+                            why: "எஞ்சிய ஈரப்பதம் மற்றும் பாசனத்தை பயன்படுத்தும் குறுகிய கால பயிர்கள்",
+                            growth: "மார்ச் - ஜூன்",
+                            fertilizer: "பருப்பு வகைகளுக்கு: 25:50:25 கிகி NPK/ஹெக்டேர் + ரைசோபியம் கலாச்சை",
+                            irrigation: "சொட்டு அல்லது தெளிப்பு மூலம் 2-3 மெல்லிய பாசனம்",
+                            disease: "பருப்பு வகைகளில் பவுடரி துரு",
+                            symptoms: "இலைகளில் வெள்ளை பவுடர் பatches",
+                            prevention: "வெட்டெபிள் சல்பர் 80% WP (3கிராம்/லிட்டர்) தெளிக்கவும்"
+                    }
+                }
+            }
+
+            ,
+            "நாகப்பட்டினம்": {
+
+                rainfall: 1300,
+                crops: {
+                    lowTemp: {
+                        soil: "கடற்கரை வண்டல், களிமண், உப்பு",
+                            range: "18°C - 25°C",
+                            suitable: "நிலக்கடலை, பருப்பு வகைகள்",
+                            why: "குளிர்ந்த வெப்பநிலை காய் உருவாக்கத்திற்கு நல்லது. மண் மேம்பாட்டிற்கு உதவுகிறது",
+                            growth: "நவம்பர் - பிப்ரவரி",
+                            fertilizer: "நிலக்கடலைக்கு: 20:60:40 கிகி NPK/ஹெக்டேர் + ஜிப்சம் (500 கிகி/ஹெக்டேர்)",
+                            irrigation: "நல்ல தரமான நீருடன் மெல்லிய, அடிக்கடி பாசனம்",
+                            disease: "நிலக்கடலை துரு",
+                            symptoms: "கீழ் இலைகளில் சிவப்பு-பழுப்பு கொப்புளங்கள்",
+                            prevention: "மேன்கோசெப் 75% WP (2கிராம்/லிட்டர்) தெளிக்கவும்"
+                    }
+
+                    ,
+                    mediumTemp: {
+                        soil: "கடற்கரை வண்டல், களிமண், உப்பு",
+                            range: "25°C - 32°C",
+                            suitable: "நெல் (உப்பு தாங்கும் வகைகள்), நிலக்கடலை",
+                            why: "பருவமழை மழை மண் உப்புத்தன்மையை கழுவ உதவுகிறது, நெல்லுக்கு சாளரத்தை உருவாக்குகிறது",
+                            growth: "சம்பா நெல்: ஆகஸ்ட் - ஜனவரி",
+                            fertilizer: "நெல்லுக்கு: 120:50:50 கிகி NPK/ஹெக்டேர். ஜிப்சம் பயன்படுத்தவும்",
+                            irrigation: "கால்வாய் நீர் மற்றும் மழைநீரை பயன்படுத்தவும். வடிகால் உறுதி செய்யவும்",
+                            disease: "நெல் பாக்டீரியா இலை கரைப்பான்",
+                            symptoms: "இலை விளிம்புகளில் நீர் நிறைந்த புண்கள், வாடுதல்",
+                            prevention: "BLB-எதிர்ப்பு வகைகளை பயன்படுத்தவும், நீர் தேங்குதலை தவிர்க்கவும்"
+                    }
+
+                    ,
+                    highTemp: {
+                        soil: "கடற்கரை வண்டல், களிமண், உப்பு",
+                            range: "32°C - 40°C",
+                            suitable: "சவுக்கு, தாங்கும் பருப்பு வகைகள்",
+                            why: "சவுக்கு மணல், உப்பு மண்ணில் நன்றாக வளரும்",
+                            growth: "ஆண்டு முழுவதும்",
+                            fertilizer: "சவுக்குக்கு: 50:25:25 கிராம் NPK/மரம்",
+                            irrigation: "உப்புகளை கழுவ உயிர்காக்கும் பாசனம்",
+                            disease: "சவுக்கில் கறையான் தாக்குதல்",
+                            symptoms: "வாடுதல், வேர் மற்றும் மர சேதம்",
+                            prevention: "குளோர்பைரிஃபாஸ் கொண்டு மண்ணை சிகிச்சை செய்யவும்"
+                    }
+                }
+            }
+
+            ,
+            "நாமக்கல்": {
+
+                rainfall: 800,
+                crops: {
+                    lowTemp: {
+                        soil: "சிவப்பு, கருமண், களிமண் களிமண்",
+                            range: "18°C - 25°C",
+                            suitable: "மரவள்ளி, நிலக்கடலை, மலர்கள்",
+                            why: "மிதமான குளிர்காலம் தொடர்ந்து வளர்ச்சியை அனுமதிக்கிறது மற்றும் நிலக்கடலைக்கு நல்லது",
+                            growth: "நவம்பர் - பிப்ரவரி",
+                            fertilizer: "நிலக்கடலைக்கு: 20:60:40 கிகி NPK/ஹெக்டேர் + ஜிப்சம்",
+                            irrigation: "நீர் திறனுக்கு சொட்டு பாசனம்",
+                            disease: "மா மல்ஃபார்மேஷன்",
+                            symptoms: "கச்சிதமான, கொத்து வடிவ தழை வளர்ச்சி",
+                            prevention: "பாதிக்கப்பட்ட பகுதிகளை கத்தரித்து அழிக்கவும்"
+                    }
+
+                    ,
+                    mediumTemp: {
+                        soil: "சிவப்பு, கருமண், களிமண் களிமண்",
+                            range: "25°C - 32°C",
+                            suitable: "நெல், சோளம், பருத்தி",
+                            why: "காரிப் பயிர்களுக்கு பருவமழையை பயன்படுத்துகிறது. பருத்திக்கு கருமண் நல்லது",
+                            growth: "அக்டோபர் - ஜனவரி",
+                            fertilizer: "நெல்லுக்கு: 120:50:50 கிகி NPK/ஹெக்டேர். பருத்திக்கு: 80:40:40 கிகி NPK/ஹெக்டேர்",
+                            irrigation: "மழை நீர் சார்ந்தது கூடுதல் பாசனத்துடன்",
+                            disease: "நெல் இலை பிளாஸ்ட்",
+                            symptoms: "இலைகளில் வைர வடிவ புள்ளிகள்",
+                            prevention: "நோய் தோன்றும் நேரத்தில் டிரைசைக்ளசோல் தெளிக்கவும்"
+                    }
+
+                    ,
+                    highTemp: {
+                        soil: "சிவப்பு, கருமண், களிமண் களிமண்",
+                            range: "32°C - 40°C",
+                            suitable: "மரவள்ளி, மா",
+                            why: "மரவள்ளி மிகவும் வறட்சியை தாங்கும். மா தோட்டங்கள் நிலைநாட்டப்பட்டவை",
+                            growth: "மரவள்ளி: ஆண்டு முழுவதும். மா: அறுவடை (ஏப்ரல்-ஜூன்)",
+                            fertilizer: "மரவள்ளிக்கு: 100:100:150 கிகி NPK/ஹெக்டேர்",
+                            irrigation: "மரவள்ளிக்கு சொட்டு பாசனம்; மாவுக்கு உயிர்காக்கும்",
+                            disease: "மரவள்ளி பாக்டீரியா கரைப்பான்",
+                            symptoms: "கோண இலை புள்ளிகள், வாடுதல்",
+                            prevention: "எதிர்ப்பு வகைகளை பயன்படுத்தவும், நீர் அழுத்தம் தவிர்க்கவும்"
+                    }
+                }
+            }
+
+            ,
+            "நீலகிரி": {
+
+                rainfall: 1800,
+                crops: {
+                    lowTemp: {
+                        soil: "மலை லேட்டரைட், காடு களிமண்",
+                            range: "5°C - 18°C",
+                            suitable: "உருளைக்கிழங்கு, பூண்டு, மிதவெப்ப பழங்கள்",
+                            why: "இரண்டாவது காய்கறி பயிருக்கு குளிர்காலம் பயன்படுத்தப்படுகிறது. பனி ஆபத்து",
+                            growth: "நவம்பர் - பிப்ரவரி",
+                            fertilizer: "பூண்டுக்கு: 100:75:75 கிகி NPK/ஹெக்டேர்",
+                            irrigation: "தெளிப்பு பாசனம்; பனியில் இருந்து பாதுகாக்க",
+                            disease: "உருளைக்கிழங்கு ஆரம்ப கரைப்பான்",
+                            symptoms: "இலைகளில் concent ட்ரிக் வளையங்கள், 'இலக்கு புள்ளி'",
+                            prevention: "மேன்கோசெப் அல்லது குளோரோதலோனில் தெளிக்கவும்"
+                    }
+
+                    ,
+                    mediumTemp: {
+                        soil: "மலை லேட்டரைட், காடு களிமண்",
+                            range: "18°C - 25°C",
+                            suitable: "தேயிலை, காபி",
+                            why: "அதிக மழை மற்றும் குளிர், மூடுபனி காலநிலை தோட்டங்களுக்கு சிறந்தது",
+                            growth: "ஆண்டு முழுவதும்",
+                            fertilizer: "தேயிலைக்கு: 300:100:150 கிகி NPK/ஹெக்டேர்",
+                            irrigation: "பொதுவாக மழை நீர் சார்ந்தது, வறட்சி காலங்களில் பாசனம்",
+                            disease: "தேயிலை blister blight",
+                            symptoms: "இலைகளில் சிறிய, குழி புண்கள்",
+                            prevention: "பருவமழை期间 காப்பர்-அடிப்படையிலான பூஞ்சைக்கொல்லி தெளிப்பு திட்டமிடவும்"
+                    }
+
+                    ,
+                    highTemp: {
+                        soil: "மலை லேட்டரைட், காடு களிமண்",
+                            range: "25°C - 32°C",
+                            suitable: "உருளைக்கிழங்கு, முட்டைக்கோஸ், கேரட்",
+                            why: "மிதவெப்ப காய்கறிகளுக்கு குளிர் கோடை ஏற்றது",
+                            growth: "ஏப்ரல் - ஜூலை",
+                            fertilizer: "உருளைக்கிழங்குக்கு: 150:100:150 கிகி NPK/ஹெக்டேர்",
+                            irrigation: "தெளிப்பு பாசனம்",
+                            disease: "உருளைக்கிழங்கு தாமதமான ப்ளைட்",
+                            symptoms: "நீர் நிறைந்த புண்கள், வெள்ளை பூஞ்சை, கிழங்கு அழுகல்",
+                            prevention: "எதிர்ப்பு வகைகளை பயன்படுத்தவும், மேன்கோசெப் 75% WP (2கிராம்/லிட்டர்) தெளிக்கவும்"
+                    }
+                }
+            }
+
+            ,
+            "பெரம்பலூர்": {
+
+                rainfall: 900,
+                crops: {
+                    lowTemp: {
+                        soil: "கருமண், சிவப்பு களிமண்",
+                            range: "18°C - 25°C",
+                            suitable: "நிலக்கடலை, கடலை",
+                            why: "காய் வளர்ச்சிக்கு ஏற்ற வானிலை",
+                            growth: "நவம்பர் - பிப்ரவரி",
+                            fertilizer: "நிலக்கடலைக்கு: 20:60:40 கிகி NPK/ஹெக்டேர் + ஜிப்சம்",
+                            irrigation: "2-3 மெல்லிய பாசனம்",
+                            disease: "பருப்பு வகைகளில் வேர் அழுகல்",
+                            symptoms: "மஞ்சளாகுதல், வாடுதல், வேர் அழுகல்",
+                            prevention: "விதைகளை டிரைகோடெர்மா கொண்டு சிகிச்சை செய்யவும், வடிகால் உறுதி செய்யவும்"
+                    }
+
+                    ,
+                    mediumTemp: {
+                        soil: "கருமண், சிவப்பு களிமண்",
+                            range: "25°C - 32°C",
+                            suitable: "நெல், கரும்பு, சோளம்",
+                            why: "பருவமழை நீரை பயன்படுத்தும் முக்கிய பருவம்",
+                            growth: "சம்பா நெல்: ஆகஸ்ட் - ஜனவரி",
+                            fertilizer: "நெல்லுக்கு: 120:50:50 கிகி NPK/ஹெக்டேர்",
+                            irrigation: "கால்வாய் மற்றும் மழை நீர் சார்ந்தது",
+                            disease: "கரும்பு புற்கள் shoot",
+                            symptoms: "மஞ்சள், புற்கள் போன்ற இலைகளுடன் அதிக தழைக்குருத்துகள்",
+                            prevention: "சான்றளிக்கப்பட்ட கட்டைகளை பயன்படுத்தவும், பாதிக்கப்பட்ட தாவரங்களை அகற்றவும்"
+                    }
+
+                    ,
+                    highTemp: {
+                        soil: "கருமண், சிவப்பு களிமண்",
+                            range: "32°C - 40°C",
+                            suitable: "பருத்தி, பருப்பு வகைகள் (கொள்ளு)",
+                            why: "வறட்சியை தாங்கும் பயிர்கள் கருமண்ணின் ஈரப்பதத்தை பயன்படுத்துகின்றன",
+                            growth: "பருத்தி: ஏப்ரல் - ஆகஸ்ட்",
+                            fertilizer: "பருத்திக்கு: 80:40:40 கிகி NPK/ஹெக்டேர்",
+                            irrigation: "சொட்டு பாசனம் அத்தியாவசியம்",
+                            disease: "பருத்தி aphids",
+                            symptoms: "சுருண்ட இலைகள், ஒட்டும் தேன் பனி, கரி பூஞ்சை",
+                            prevention: "ladybird வண்டுகளை வெளியிடவும், டைமெதோயேட் 30% EC தெளிக்கவும்"
+                    }
+                }
+            }
+
+            ,
+            "புதுக்கோட்டை": {
+
+                rainfall: 900,
+                crops: {
+                    lowTemp: {
+                        soil: "மணல், சிவப்பு களிமண், கருமண்",
+                            range: "18°C - 25°C",
+                            suitable: "மிளகாய், பருப்பு வகைகள்",
+                            why: "எஞ்சிய ஈரப்பதம் இந்த பயிர்களை ஆதரிக்கிறது",
+                            growth: "நவம்பர் - பிப்ரவரி",
+                            fertilizer: "மிளகாய்க்கு: 120:100:100 கிகி NPK/ஹெக்டேர்",
+                            irrigation: "1-2 மெல்லிய பாசனம்",
+                            disease: "நிலக்கடலில் காலர் அழுகல்",
+                            symptoms: "விதை அழுகல் மற்றும் நாற்று இறப்பு",
+                            prevention: "விதைகளை தைரம் கொண்டு சிகிச்சை செய்யவும்"
+                    }
+
+                    ,
+                    mediumTemp: {
+                        soil: "மணல், சிவப்பு களிமண், கருமண்",
+                            range: "25°C - 32°C",
+                            suitable: "நெல், தினை, நிலக்கடலை",
+                            why: "வடகிழக்கு பருவமழையை பயன்படுத்துகிறது",
+                            growth: "அக்டோபர் - ஜனவரி",
+                            fertilizer: "நெல்லுக்கு: 120:50:50 கிகி NPK/ஹெக்டேர். தினைக்கு: 40:30:30 கிகி NPK/ஹெக்டேர்",
+                            irrigation: "மழை நீர் சார்ந்தது",
+                            disease: "நெல் கால் midge",
+                            symptoms: "'வெள்ளி தளிர்' அல்லது 'வெங்காய இலை' தோற்றம்",
+                            prevention: "எதிர்ப்பு வகைகளை பயன்படுத்தவும் (எ.கா., CO 51)"
+                    }
+
+                    ,
+                    highTemp: {
+                        soil: "மணல், சிவப்பு களிமண், கருமண்",
+                            range: "32°C - 40°C",
+                            suitable: "முந்திரி, பருப்பு வகைகள்",
+                            why: "முந்திரி மணல், வறட்சி-ஏற்ப நிலைமைகளுக்கு நன்கு பொருந்துகிறது",
+                            growth: "முந்திரி: மலரும் (டிசம்பர்-மார்ச்), காய் வளர்ச்சி (மார்ச்-மே)",
+                            fertilizer: "முந்திரிக்கு: 500:125:125 கிராம் NPK/மரம்",
+                            irrigation: "வறட்சி காலங்களில் உயிர்காக்கும் பாசனம்",
+                            disease: "முந்திரி டைபேக்",
+                            symptoms: "நுனியில் இருந்து பின்னோக்கி தளிர்கள் உலர்தல்",
+                            prevention: "பாதிக்கப்பட்ட கிளைகளை கத்தரிக்கவும், போர்டோ பேஸ்ட் பயன்படுத்தவும்"
+                    }
+                }
+            }
+
+            ,
+            "ராமநாதபுரம்": {
+
+                rainfall: 830,
+                crops: {
+                    lowTemp: {
+                        soil: "மணல், கடற்கரை உப்பு",
+                            range: "18°C - 25°C",
+                            suitable: "நிலக்கடலை, கடலை",
+                            why: "குளிர்ந்த வெப்பநிலை ஆவியாதல் அழுத்தத்தை குறைக்கிறது, காய் உருவாக்கத்திற்கு உதவுகிறது",
+                            growth: "நவம்பர் - பிப்ரவரி",
+                            fertilizer: "நிலக்கடலைக்கு: 20:60:40 கிகி NPK/ஹெக்டேர் + ஜிப்சம் (500 கிகி/ஹெக்டேர்)",
+                            irrigation: "மண் ஈரப்பதம் குறைவாக இருந்தால் 2-3 மெல்லிய பாசனம்",
+                            disease: "நிலக்கடலை இலைப்புள்ளி (திக்கா)",
+                            symptoms: "இலைகளில் வட்ட வடிவ பழுப்பு/கருப்பு புள்ளிகள்",
+                            prevention: "மேன்கோசெப் 75% WP (2கிராம்/லிட்டர்) தெளிக்கவும்"
+                    }
+
+                    ,
+                    mediumTemp: {
+                        soil: "மணல், கடற்கரை உப்பு",
+                            range: "25°C - 32°C",
+                            suitable: "நெல், பருப்பு வகைகள் (உளுந்து)",
+                            why: "முக்கிய பருவம் வரையறுக்கப்பட்ட மழையை பயன்படுத்த முயற்சிக்கிறது",
+                            growth: "அக்டோபர் - ஜனவரி",
+                            fertilizer: "நெல்லுக்கு: 100:50:50 கிகி NPK/ஹெக்டேர். ஜிங்க் சல்பேட் பயன்படுத்தவும்",
+                            irrigation: "மழை நீர் சார்ந்தது, பருவமழையை சார்ந்தது",
+                            disease: "நெல் இலை மடிப்புப்புழு",
+                            symptoms: "இலைகள் மடிந்து உண்ணப்படுதல்",
+                            prevention: "கார்ட்டாப் ஹைட்ரோகுளோரைடு 50% SP (1கிராம்/லிட்டர்) தெளிக்கவும்"
+                    }
+
+                    ,
+                    highTemp: {
+                        soil: "மணல், கடற்கரை உப்பு",
+                            range: "32°C - 40°C",
+                            suitable: "கம்பு, பருப்பு வகைகள் (கொள்ளு)",
+                            why: "வெப்பமான, வறண்ட காலநிலைக்கு ஏற்ற மிகவும் வறட்சி-தாங்கும் பயிர்கள்",
+                            growth: "ஏப்ரல் - ஜூலை",
+                            fertilizer: "குறைந்த அளவு; 40:30:30 கிகி NPK/ஹெக்டேர். கரிம உரங்கள் மீது கவனம்",
+                            irrigation: "உயிர்காக்கும் சொட்டு பாசனம் முக்கியம். மழைநீர் சேகரிப்பு",
+                            disease: "தினை கீழ் பூஞ்சை",
+                            symptoms: "மஞ்சளாகும் இலைகள், கீழ்புறம் வெள்ளை பூஞ்சை வளர்ச்சி",
+                            prevention: "விதைகளை மெட்டாலாக்சில் கொண்டு சிகிச்சை செய்யவும், பயிர் சுழற்சி பயிற்சி செய்யவும்"
+                    }
+                }
+            }
+
+            ,
+            "ராணிப்பேட்டை": {
+
+                rainfall: 950,
+                crops: {
+                    lowTemp: {
+                        soil: "சிவப்பு மணல் களிமண், களிமண் களிமண்",
+                            range: "18°C - 25°C",
+                            suitable: "மலர்கள் (மல்லி, சாமந்தி), நிலக்கடலை",
+                            why: "மலர் உற்பத்தி மற்றும் நிலக்கடலைக்கு ஏற்ற குளிர், இனிமையான வானிலை",
+                            growth: "நவம்பர் - மார்ச்",
+                            fertilizer: "மல்லிக்கு: 120:180:120 கிகி NPK/ஹெக்டேர்",
+                            irrigation: "இலைகளை உலர வைக்க சொட்டு பாசனம்",
+                            disease: "மல்லியில் மொட்டு புழு",
+                            symptoms: "மலர் மொட்டுகளை உண்ணுதல், வலை கட்டுதல்",
+                            prevention: "டைக்ளோர்வாஸ் 76% EC (0.5 மிலி/லிட்டர்) தெளிக்கவும்"
+                    }
+
+                    ,
+                    mediumTemp: {
+                        soil: "சிவப்பு மணல் களிமண், களிமண் களிமண்",
+                            range: "25°C - 32°C",
+                            suitable: "நெல், கரும்பு",
+                            why: "வடகிழக்கு பருவமழையை பயன்படுத்தும் முதன்மை பருவம்",
+                            growth: "சம்பா நெல்: ஆகஸ்ட் - ஜனவரி",
+                            fertilizer: "நெல்லுக்கு: 120:50:50 கிகி NPK/ஹெக்டேர்",
+                            irrigation: "கால்வாய் மற்றும் மழை நீர் சார்ந்தது",
+                            disease: "நெல் தண்டு துளைப்பான்",
+                            symptoms: "நாற்றுகளில் 'இறந்த இதயம்', தலைப்பகுதியில் 'வெள்ளை காது'",
+                            prevention: "ஒளி பொறிகள் பயன்படுத்தவும், டிரைகோகிராமா பாராசிடோய்டுகளை வெளியிடவும்"
+                    }
+
+                    ,
+                    highTemp: {
+                        soil: "சிவப்பு மணல் களிமண், களிமண் களிமண்",
+                            range: "32°C - 40°C",
+                            suitable: "மா, கொய்யா, காய்கறிகள்",
+                            why: "நிலைநாட்டப்பட்ட தோட்டங்கள் வெப்பத்தை தாங்கும். குறுகிய கால காய்கறிகள் சாத்தியம்",
+                            growth: "மா அறுவடை (ஏப்ரல்-ஜூன்). காய்கறிகள்: மார்ச் - ஜூன்",
+                            fertilizer: "மாவுக்கு: 900:250:900 கிராம் NPK/மரம்/ஆண்டு",
+                            irrigation: "அனைத்து பயிர்களுக்கும் சொட்டு பாசனம் அத்தியாவசியம்",
+                            disease: "மா ஹாப்பர்",
+                            symptoms: "மஞ்சரியில் hopping பூச்சிகள், கரி பூஞ்சை",
+                            prevention: "மலரும் நேரத்தில் டைமெதோயேட் 30% EC (2 மிலி/லிட்டர்) தெளிக்கவும்"
+                    }
+                }
+            }
+
+            ,
+            "சேலம்": {
+
+                rainfall: 1000,
+                crops: {
+                    lowTemp: {
+                        soil: "சிவப்பு, கருமண், களிமண் களிமண்",
+                            range: "18°C - 25°C",
+                            suitable: "வாழை, தேங்காய், காய்கறிகள்",
+                            why: "மிதமான குளிர்காலம் காய் வளர்ச்சிக்கு ஆதரவாக உள்ளது",
+                            growth: "ஆண்டு முழுவதும்",
+                            fertilizer: "வாழைக்கு: 200:100:300 கிராம் NPK/தாவரம்",
+                            irrigation: "வழக்கமான சொட்டு பாசனம்",
+                            disease: "வாழை பனாமா வில்ட்",
+                            symptoms: "வெளி இலைகள் மஞ்சளாகுதல், போலி தண்டு பிளவு, நாளம் வழியான நிறம் மாற்றம்",
+                            prevention: "நோயற்ற கன்றுகளை பயன்படுத்தவும், பயிர் சுழற்சி பயிற்சி செய்யவும்"
+                    }
+
+                    ,
+                    mediumTemp: {
+                        soil: "சிவப்பு, கருமண், களிமண் களிமண்",
+                            range: "25°C - 32°C",
+                            suitable: "நெல், சோளம், பருத்தி",
+                            why: "பள்ளத்தாக்குகளில் நெல் மற்றும் கருமண்ணில் பருத்திக்கான முக்கிய பருவம்",
+                            growth: "அக்டோபர் - ஜனவரி",
+                            fertilizer: "நெல்லுக்கு: 120:50:50 கிகி NPK/ஹெக்டேர். பருத்திக்கு: 80:40:40 கிகி NPK/ஹெக்டேர்",
+                            irrigation: "மழை நீர் சார்ந்தது கூடுதல் பாசனத்துடன்",
+                            disease: "நெல் கழுத்து பிளாஸ்ட்",
+                            symptoms: "மஞ்சரியின் கழுத்து அழுகல், 'வெள்ளை காது', உமி தானியங்கள்",
+                            prevention: "தலைப்பகுதியில் கார்பெண்டாசிம் 50% WP (1கிராம்/லிட்டர்) தெளிக்கவும்"
+                    }
+
+                    ,
+                    highTemp: {
+                        soil: "சிவப்பு, கருமண், களிமண் களிமண்",
+                            range: "32°C - 40°C",
+                            suitable: "மா, மரவள்ளி",
+                            why: "மா முக்கிய horticultural பயிர். சிவப்பு மண்ணில் மரவள்ளி வறட்சியை தாங்கும்",
+                            growth: "மா அறுவடை (ஏப்ரல்-ஜூன்). மரவள்ளி: ஆண்டு முழுவதும்",
+                            fertilizer: "மரவள்ளிக்கு: 100:100:150 கிகி NPK/ஹெக்டேர்",
+                            irrigation: "நீர் திறனுக்கு சொட்டு பாசனம்",
+                            disease: "மா கரி பூஞ்சை",
+                            symptoms: "இலைகளில் கருப்பு கரி பூச்சு",
+                            prevention: "சாறு உறிஞ்சும் பூச்சிகளை கட்டுப்படுத்தவும்"
+                    }
+                }
+            }
+
+            ,
+            "சிவகங்கை": {
+
+                rainfall: 900,
+                crops: {
+                    lowTemp: {
+                        soil: "மணல், சிவப்பு களிமண், களிமண்",
+                            range: "18°C - 25°C",
+                            suitable: "மிளகாய், நிலக்கடலை",
+                            why: "எஞ்சிய மண் ஈரப்பதம் பயிர்களை ஆதரிக்கிறது",
+                            growth: "நவம்பர் - பிப்ரவரி",
+                            fertilizer: "மிளகாய்க்கு: 120:100:100 கிகி NPK/ஹெக்டேர்",
+                            irrigation: "1-2 மெல்லிய பாசனம்",
+                            disease: "நிலக்கடலை இலை சுரங்கப்புழு",
+                            symptoms: "இலைகளில் serpentine சுரங்கங்கள்",
+                            prevention: "வேப்பெண்ணெய் (5%) அல்லது மோனோகுரோட்டோஃபாஸ் தெளிக்கவும்"
+                    }
+
+                    ,
+                    mediumTemp: {
+                        soil: "மணல், சிவப்பு களிமண், களிமண்",
+                            range: "25°C - 32°C",
+                            suitable: "நெல், நிலக்கடலை, பருப்பு வகைகள்",
+                            why: "வடகிழக்கு பருவமழையை பயன்படுத்தும் முக்கிய பருவம்",
+                            growth: "அக்டோபர் - ஜனவரி",
+                            fertilizer: "நெல்லுக்கு: 120:50:50 கிகி NPK/ஹெக்டேர். நிலக்கடலைக்கு: 20:60:40 கிகி NPK/ஹெக்டேர்",
+                            irrigation: "முக்கியமாக மழை நீர் சார்ந்தது",
+                            disease: "நெல் திரிப்ஸ்",
+                            symptoms: "இலைகளில் வெள்ளி கோடுகள், சிதைந்த வளர்ச்சி",
+                            prevention: "வேட்டை சிலந்திகள் பாதுகாக்கவும், ஃபிப்ரோனில் தெளிக்கவும்"
+                    }
+
+                    ,
+                    highTemp: {
+                        soil: "மணல், சிவப்பு களிமண், களிமண்",
+                            range: "32°C - 40°C",
+                            suitable: "கம்பு, பருப்பு வகைகள் (கொள்ளு)",
+                            why: "வறண்ட கோடைக்கு அத்தியாவசியமான வறட்சி-எதிர்ப்பு பயிர்கள்",
+                            growth: "ஏப்ரல் - ஜூலை",
+                            fertilizer: "தினை வகைகளுக்கு குறைந்த அளவு; 40:30:30 கிகி NPK/ஹெக்டேர்",
+                            irrigation: "சொட்டு அமைப்பு மூலம் உயிர்காக்கும் பாசனம்",
+                            disease: "தினை கீழ் பூஞ்சை",
+                            symptoms: "நாற்றுகளில் 'இறந்த இதயம்'",
+                            prevention: "விதைகளை கார்போஃபுரான் கொண்டு சிகிச்சை செய்யவும், விதைக்கும் நேரத்தை சரிசெய்யவும்"
+                    }
+                }
+            }
+
+            ,
+            "தென்காசி": {
+
+                rainfall: 1200,
+                crops: {
+                    lowTemp: {
+                        soil: "சிவப்பு மணல், கருமண், வண்டல்",
+                            range: "18°C - 25°C",
+                            suitable: "கிராம்பு, ஜாதிக்காய், இஞ்சி",
+                            why: "பனி இல்லாத, ஈரப்பதமான குளிர்காலம் உயர் மதிப்பு மசாலாப் பொருட்களுக்கு உகந்தது",
+                            growth: "ஆண்டு முழுவதும்",
+                            fertilizer: "கிராம்புக்கு: 300:100:200 கிராம் NPK/மரம்/ஆண்டு",
+                            irrigation: "மல்ச் உடன் மண் ஈரப்பதத்தை பராமரிக்கவும்",
+                            disease: "மிளகு விரைவு வாடல்",
+                            symptoms: "திடீர் வாடல், வைன் இறப்பு, வேர் அழுகல்",
+                            prevention: "நல்ல வடிகால் வழங்கவும், போர்டோ கலவையில் நனைக்கவும்"
+                    }
+
+                    ,
+                    mediumTemp: {
+                        soil: "சிவப்பு மணல், கருமண், வண்டல்",
+                            range: "25°C - 32°C",
+                            suitable: "நெல், ஏலக்காய், மிளகு",
+                            why: "அதிக மழை மற்றும் ஈரப்பதமான நுண்காலநிலை நெல் மற்றும் மசாலாப் பொருட்களுக்கு ஏற்றது",
+                            growth: "நெல்: அக்டோபர் - ஜனவரி. மசாலாப் பொருட்கள்: ஆண்டு முழுவதும்",
+                            fertilizer: "நெல்லுக்கு: 120:50:50 கிகி NPK/ஹெக்டேர்",
+                            irrigation: "நெல்லுக்கு மழை நீர் சார்ந்தது, மசாலாப் பொருட்களுக்கு பாசனம்",
+                            disease: "ஏலக்காய் கேப்சூல் துளைப்பான்",
+                            symptoms: "கேப்சூல்களில் துளை துளைகள், வலை கட்டுதல்",
+                            prevention: "துளையிடப்பட்ட கேப்சூல்களை அகற்றி அழிக்கவும், குவினால்ஃபாஸ் தெளிக்கவும்"
+                    }
+
+                    ,
+                    highTemp: {
+                        soil: "சிவப்பு மணல், கருமண், வண்டல்",
+                            range: "32°C - 40°C",
+                            suitable: "வாழை, தேங்காய்",
+                            why: "நம்பகமான நீர் ஆதாரங்கள் நீர் தீவிர பயிர்களை ஆதரிக்கின்றன",
+                            growth: "ஆண்டு முழுவதும்",
+                            fertilizer: "வாழைக்கு: 200:100:300 கிராம் NPK/தாவரம்",
+                            irrigation: "வழக்கமான சொட்டு அல்லது பேசின் பாசனம்",
+                            disease: "வாழை கிழங்கு வீவில்",
+                            symptoms: "கிழங்கில் சுரங்கங்கள், வாடுதல், கவிழ்தல்",
+                            prevention: "கன்றுகளை குளோர்பைரிஃபாஸ் கொண்டு சிகிச்சை செய்யவும்"
+                    }
+                }
+            }
+
+            ,
+            "தஞ்சாவூர்": {
+
+                rainfall: 1200,
+                crops: {
+                    lowTemp: {
+                        soil: "டெல்டா வண்டல், களிமண்",
+                            range: "18°C - 25°C",
+                            suitable: "வாழை, வெற்றிலை, தேங்காய்",
+                            why: "அதிக நீர் மட்டம் மற்றும் மிதமான காலநிலை பல்லாண்டு பயிர்களை ஆதரிக்கிறது",
+                            growth: "ஆண்டு முழுவதும்",
+                            fertilizer: "வாழைக்கு: 200:100:300 கிராம் NPK/தாவரம்",
+                            irrigation: "வழக்கமான பாசனம் அத்தியாவசியம்",
+                            disease: "கரும்பு woolly aphid",
+                            symptoms: "இலைகளில் வெள்ளை மெழுகு நிறை, கரி பூஞ்சை",
+                            prevention: "கிரிப்டோலேமஸ் போன்ற உயிரியல் கட்டுப்பாட்டு முகவர்களை வெளியிடவும்"
+                    }
+
+                    ,
+                    mediumTemp: {
+                        soil: "டெல்டா வண்டல், களிமண்",
+                            range: "25°C - 32°C",
+                            suitable: "சம்பா நெல், கரும்பு",
+                            why: "முக்கிய பருவம் பருவமழை மற்றும் கால்வாய் நீரில் இருந்து பயனடைகிறது",
+                            growth: "சம்பா நெல்: ஆகஸ்ட் - ஜனவரி",
+                            fertilizer: "நெல்லுக்கு: 120:50:50 கிகி NPK/ஹெக்டேர்",
+                            irrigation: "கால்வாய் மற்றும் மழை நீர் சார்ந்தது",
+                            disease: "நெல் பாக்டீரியா இலை கரைப்பான்",
+                            symptoms: "விளிம்புகளில் நீர் நிறைந்த புண்கள், வாடுதல்",
+                            prevention: "BLB-எதிர்ப்பு வகைகளை பயன்படுத்தவும், நீர் தேங்குதலை தவிர்க்கவும்"
+                    }
+
+                    ,
+                    highTemp: {
+                        soil: "டெல்டா வண்டல், களிமண்",
+                            range: "32°C - 40°C",
+                            suitable: "குருவை நெல், உளுந்து, எள்ளு",
+                            why: "விரிவான கால்வாய் பாசனம் வெப்பம் இருந்தாலும் கோடை நெல்லை அனுமதிக்கிறது",
+                            growth: "குருவை நெல்: ஜூன் - செப்டம்பர்",
+                            fertilizer: "நெல்லுக்கு: 120:50:50 கிகி NPK/ஹெக்டேர். நைட்ரஜன் பிளவு",
+                            irrigation: "தொடர்ச்சியான கால்வாய் பாசனம் தேவை",
+                            disease: "நெல் hispa",
+                            symptoms: "இலைகளில் வெள்ளை கோடுகள், திசு தேய்த்தல்",
+                            prevention: "இலைகளை சீப்பால் சீவவும், குட்டிகளை அழிக்கவும், குளோர்பைரிஃபாஸ் 20% EC தெளிக்கவும்"
+                    }
+                }
+            }
+
+            ,
+            "தேனி": {
+
+                rainfall: 850,
+                crops: {
+                    lowTemp: {
+                        soil: "சிவப்பு களிமண், கருமண், மணல்",
+                            range: "18°C - 25°C",
+                            suitable: "வாழை, தக்காளி, மலர்கள்",
+                            why: "பனி இல்லாத குளிர்காலம் வாழை மற்றும் காய்கறி தரத்திற்கு சிறந்தது",
+                            growth: "நவம்பர் - மார்ச்",
+                            fertilizer: "தக்காளிக்கு: 150:100:100 கிகி NPK/ஹெக்டேர்",
+                            irrigation: "வழக்கமான சொட்டு பாசனம்",
+                            disease: "வாழை ஃபியூசாரியம் வில்ட் (பனாமா வில்ட்)",
+                            symptoms: "மஞ்சளாகும் இலைகள், போலி தண்டு பிளவு",
+                            prevention: "நோயற்ற திசு-வளர்க்கப்பட்ட தாவரங்களை பயன்படுத்தவும்"
+                    }
+
+                    ,
+                    mediumTemp: {
+                        soil: "சிவப்பு களிமண், கருமண், மணல்",
+                            range: "25°C - 32°C",
+                            suitable: "நெல், பருத்தி, ஏலக்காய் (மலைகள்)",
+                            why: "பருவமழை நெல் மற்றும் பருத்திக்கு ஆதரவாக உள்ளது. மலைகள் ஏலக்காய்க்கு மழையை பெறுகின்றன",
+                            growth: "நெல்: அக்டோபர் - ஜனவரி",
+                            fertilizer: "நெல்லுக்கு: 120:50:50 கிகி NPK/ஹெக்டேர்",
+                            irrigation: "நெல்லுக்கு மழை நீர் சார்ந்தது, ஏலக்காய்க்கு கூடுதல்",
+                            disease: "பருத்தி வில்ட்",
+                            symptoms: "வாடுதல், உலர்தல் தாவரங்கள், நாளம் வழியான பழுப்பாதல்",
+                            prevention: "நீண்ட பயிர் சுழற்சி பயிற்சி செய்யவும், எதிர்ப்பு வகைகளை பயன்படுத்தவும்"
+                    }
+
+                    ,
+                    highTemp: {
+                        soil: "சிவப்பு களிமண், கருமண், மணல்",
+                            range: "32°C - 40°C",
+                            suitable: "திராட்சை, வாழை",
+                            why: "சமவெளிகள் திராட்சை முதிர்ச்சிக்கு வெப்பமானவை, மலைகள் குளிர் நுண்காலநிலையை வழங்குகின்றன",
+                            growth: "திராட்சை அறுவடை (ஏப்ரல்-மே). வாழை: ஆண்டு முழுவதும்",
+                            fertilizer: "திராட்சைக்கு: 800:500:1000 கிராம் NPK/வேலி/ஆண்டு",
+                            irrigation: "சொட்டு பாசனம் அத்தியாவசியம்",
+                            disease: "திராட்சை பவுடரி துரு",
+                            symptoms: "இலைகள் மற்றும் பெர்ரிகளில் வெள்ளை பவுடர் வளர்ச்சி",
+                            prevention: "வெட்டெபிள் சல்பர் (3கிராம்/லிட்டர்) அல்லது டைனோகேப் 48% EC தெளிக்கவும்"
+                    }
+                }
+            }
+
+            ,
+            "தூத்துக்குடி": {
+
+                rainfall: 600,
+                crops: {
+                    lowTemp: {
+                        soil: "கடற்கரை வண்டல், மணல், உப்பு",
+                            range: "18°C - 25°C",
+                            suitable: "நிலக்கடலை, கடலை",
+                            why: "குளிர்ந்த வெப்பநிலை ஆவியாதல் அழுத்தத்தை குறைக்கிறது, காய்களுக்கு உதவுகிறது",
+                            growth: "நவம்பர் - பிப்ரவரி",
+                            fertilizer: "நிலக்கடலைக்கு: 20:60:40 கிகி NPK/ஹெக்டேர் + ஜிப்சம்",
+                            irrigation: "நல்ல தரமான நீருடன் 2-3 மெல்லிய பாசனம்",
+                            disease: "பருப்பு வகைகளில் காய் உறிஞ்சும் பிழை",
+                            symptoms: "நிறம் மாறிய, சுருங்கிய விதைகள்",
+                            prevention: "காய் உருவாகும் நேரத்தில் மோனோகுரோட்டோஃபாஸ் 36% SL தெளிக்கவும்"
+                    }
+
+                    ,
+                    mediumTemp: {
+                        soil: "கடற்கரை வண்டல், மணல், உப்பு",
+                            range: "25°C - 32°C",
+                            suitable: "நெல் (உப்பு தாங்கும்), பருப்பு வகைகள்",
+                            why: "உப்பு தாங்கும் நெல்லுக்கு குறுகிய பருவமழை பயன்படுத்தப்படுகிறது",
+                            growth: "அக்டோபர் - ஜனவரி",
+                            fertilizer: "நெல்லுக்கு: 100:50:50 கிகி NPK/ஹெக்டேர். ஜிப்சம் பயன்படுத்தவும்",
+                            irrigation: "மழை நீர் சார்ந்தது மற்றும் வரையறுக்கப்பட்ட கால்வாய்",
+                            disease: "நெல் உறை அழுகல்",
+                            symptoms: "இலை உறைகளில் ஓவல் புள்ளிகள்",
+                            prevention: "அதிக நைட்ரஜன் தவிர்க்கவும், வாலிடாமைசின் தெளிக்கவும்"
+                    }
+
+                    ,
+                    highTemp: {
+                        soil: "கடற்கரை வண்டல், மணல், உப்பு",
+                            range: "32°C - 40°C",
+                            suitable: "கம்பு, பருப்பு வகைகள் (கொள்ளு)",
+                            why: "வறண்ட, உப்பு மண்ணுக்கு ஏற்ற மிகவும் வறட்சி மற்றும் வெப்பம்-தாங்கும் பயிர்கள்",
+                            growth: "ஏப்ரல் - ஜூலை",
+                            fertilizer: "குறைந்த அளவு; 40:30:30 கிகி NPK/ஹெக்டேர். கரிம உரங்கள் மீது கவனம்",
+                            irrigation: "நல்ல நீருடன் உயிர்காக்கும் சொட்டு பாசனம்",
+                            disease: "தினை ergot",
+                            symptoms: "தேன் பனி சுரப்பு, sclerotia உருவாக்கம்",
+                            prevention: "எதிர்ப்பு வகைகளை பயன்படுத்தவும், விதைகளை உப்பு நீரில் சிகிச்சை செய்யவும்"
+                    }
+                }
+            }
+
+            ,
+            "திருச்சிராப்பள்ளி": {
+
+                rainfall: 850,
+                crops: {
+                    lowTemp: {
+                        soil: "கருமண், வண்டல், சிவப்பு",
+                            range: "18°C - 25°C",
+                            suitable: "மஞ்சள், மக்காச்சோளம், மலர்கள்",
+                            why: "மிதமான குளிர்காலம் மஞ்சள் கிழங்கு வளர்ச்சி மற்றும் மக்காச்சோளத்திற்கு நல்லது",
+                            growth: "நவம்பர் - பிப்ரவரி",
+                            fertilizer: "மஞ்சளுக்கு: 120:60:150 கிகி NPK/ஹெக்டேர்",
+                            irrigation: "சொட்டு பாசனம்",
+                            disease: "கரும்பு சிவப்பு அழுகல்",
+                            symptoms: "வெள்ளை பatches உடன் உள் திசுவின் சிவப்பாதல்",
+                            prevention: "நோயற்ற கட்டைகளை பயன்படுத்தவும், மீள் சாகுபடி தவிர்க்கவும்"
+                    }
+
+                    ,
+                    mediumTemp: {
+                        soil: "கருமண், வண்டல், சிவப்பு",
+                            range: "25°C - 32°C",
+                            suitable: "நெல், கரும்பு",
+                            why: "பருவமழை மற்றும் கால்வாய் பாசனத்தை பயன்படுத்தும் முக்கிய பருவம்",
+                            growth: "சம்பா நெல்: ஆகஸ்ட் - ஜனவரி",
+                            fertilizer: "நெல்லுக்கு: 120:50:50 கிகி NPK/ஹெக்டேர்",
+                            irrigation: "கால்வாய் மற்றும் மழை நீர் சார்ந்தது",
+                            disease: "நெல் hispa",
+                            symptoms: "இலைகளில் வெள்ளை கோடுகள்",
+                            prevention: "குட்டிகளை அழிக்க இலைகளை சீப்பால் சீவவும், குளோர்பைரிஃபாஸ் தெளிக்கவும்"
+                    }
+
+                    ,
+                    highTemp: {
+                        soil: "கருமண், வண்டல், சிவப்பு",
+                            range: "32°C - 40°C",
+                            suitable: "வாழை, மரவள்ளி",
+                            why: "காவேரி நீர் பாசனம்-தீவிர பயிர்களை அனுமதிக்கிறது",
+                            growth: "வாழை: ஆண்டு முழுவதும். மரவள்ளி: 10 மாதங்கள்",
+                            fertilizer: "வாழைக்கு: 200:100:300 கிராம் NPK/தாவரம்",
+                            irrigation: "சொட்டு பாசனம் மிகவும் பயனுள்ளது",
+                            disease: "வாழை பஞ்சி டாப் வைரஸ்",
+                            symptoms: "வளர்ச்சி குன்றியது, கரும்பச்சை கோடுகள்",
+                            prevention: "வைரஸ் இல்லாத கன்றுகளை பயன்படுத்தவும், பாதிக்கப்பட்ட தாவரங்களை அகற்றவும்"
+                    }
+                }
+            }
+
+            ,
+            "திருநெல்வேலி": {
+
+                rainfall: 800,
+                crops: {
+                    lowTemp: {
+                        soil: "சிவப்பு மணல், கருமண், கடற்கரை வண்டல்",
+                            range: "18°C - 25°C",
+                            suitable: "மா, முந்திரி, கொய்யா",
+                            why: "காய் கட்டுதல் மற்றும் வளர்ச்சிக்கு ஏற்ற காலநிலை",
+                            growth: "குளிர்காலத்தில் மலரும் தொடங்கும்",
+                            fertilizer: "மாவுக்கு: 900:250:900 கிராம் NPK/மரம்/ஆண்டு",
+                            irrigation: "மலரும் நேரத்தில் மெல்லிய பாசனம்",
+                            disease: "பருத்தி stainers",
+                            symptoms: "லின்ட்டில் மஞ்சள் கறைகள், மோசமான திறக்கும் காய்கள்",
+                            prevention: "பிழைகளை கைவிடம் எடுக்கவும், டைமெதோயேட் தெளிக்கவும்"
+                    }
+
+                    ,
+                    mediumTemp: {
+                        soil: "சிவப்பு மணல், கருமண், கடற்கரை வண்டல்",
+                            range: "25°C - 32°C",
+                            suitable: "நெல், பருப்பு வகைகள், பருத்தி",
+                            why: "வடகிழக்கு பருவமழையை பயன்படுத்தும் முக்கிய பருவம்",
+                            growth: "அக்டோபர் - ஜனவரி",
+                            fertilizer: "நெல்லுக்கு: 120:50:50 கிகி NPK/ஹெக்டேர்",
+                            irrigation: "தொட்டி மற்றும் மழை நீர் சார்ந்தது",
+                            disease: "நெல் இலை மடிப்புப்புழு",
+                            symptoms: "இலைகள் மடிந்து உண்ணப்படுதல்",
+                            prevention: "கார்ட்டாப் ஹைட்ரோகுளோரைடு தெளிக்கவும்"
+                    }
+
+                    ,
+                    highTemp: {
+                        soil: "சிவப்பு மணல், கருமண், கடற்கரை வண்டல்",
+                            range: "32°C - 40°C",
+                            suitable: "வாழை, தேங்காய்",
+                            why: "ஆறு மற்றும் தொட்டி பாசனம் நீர் தீவிர பயிர்களை ஆதரிக்கிறது",
+                            growth: "ஆண்டு முழுவதும்",
+                            fertilizer: "வாழைக்கு: 200:100:300 கிராம் NPK/தாவரம்",
+                            irrigation: "சொட்டு அல்லது பேசின் பாசனம்",
+                            disease: "வாழை கிழங்கு வீவில்",
+                            symptoms: "கிழங்கில் சுரங்கங்கள், தாவரம் கவிழ்தல்",
+                            prevention: "கன்றுகளை குளோர்பைரிஃபாஸ் கொண்டு சிகிச்சை செய்யவும்"
+                    }
+                }
+            }
+
+            ,
+            "திருப்பத்தூர்": {
+
+                rainfall: 880,
+                crops: {
+                    lowTemp: {
+                        soil: "சிவப்பு மணல் களிமண்",
+                            range: "18°C - 25°C",
+                            suitable: "மலர்கள், காய்கறிகள்",
+                            why: "உயர் தர மலர்கள் மற்றும் காய்கறிகளுக்கு ஏற்ற காலநிலை",
+                            growth: "நவம்பர் - மார்ச்",
+                            fertilizer: "சாமந்திக்கு: 120:180:120 கிகி NPK/ஹெக்டேர்",
+                            irrigation: "சொட்டு பாசனம்",
+                            disease: "ராகி பிளாஸ்ட்",
+                            symptoms: "இலைகள் மற்றும் கழுத்தில் புள்ளிகள், விளைச்சல் இழப்பு",
+                            prevention: "நீர் அழுத்தம் தவிர்க்கவும், எடிஃபென்ஃபாஸ் தெளிக்கவும்"
+                    }
+
+                    ,
+                    mediumTemp: {
+                        soil: "சிவப்பு மணல் களிமண்",
+                            range: "25°C - 32°C",
+                            suitable: "தக்காளி, வெங்காயம், நிலக்கடலை",
+                            why: "மழை நாற்று நடவு மற்றும் நிலைநிறுத்தத்திற்கு உதவுகிறது",
+                            growth: "செப்டம்பர் - டிசம்பர்",
+                            fertilizer: "வெங்காயத்திற்கு: 120:60:60 கிகி NPK/ஹெக்டேர்",
+                            irrigation: "கூடுதல் சொட்டு பாசனம்",
+                            disease: "தக்காளி நாற்றங்கால் அழுகல்",
+                            symptoms: "மண் மட்டத்தில் நாற்று சரிவு",
+                            prevention: "சிகிச்சை செய்யப்பட்ட விதைகளை பயன்படுத்தவும், வடிகால் உறுதி செய்யவும்"
+                    }
+
+                    ,
+                    highTemp: {
+                        soil: "சிவப்பு மணல் களிமண்",
+                            range: "32°C - 40°C",
+                            suitable: "மா, தக்காளி, ராகி",
+                            why: "மா முக்கிய horticultural பயிர். ராகி வறட்சியை தாங்கும்",
+                            growth: "மா அறுவடை (ஏப்ரல்-ஜூன்). ராகி: ஏப்ரல் - ஜூலை",
+                            fertilizer: "மாவுக்கு: 900:250:900 கிராம் NPK/மரம்/ஆண்டு",
+                            irrigation: "மா மற்றும் தக்காளிக்கு சொட்டு பாசனம்",
+                            disease: "மா கல் வீவில்",
+                            symptoms: "விதையில் grubs",
+                            prevention: "விழும் பழங்களை சேகரித்து அழிக்கவும்"
+                    }
+                }
+            }
+
+            ,
+            "திருப்பூர்": {
+
+                rainfall: 700,
+                crops: {
+                    lowTemp: {
+                        soil: "கருமண், சிவப்பு மணல், களிமண் களிமண்",
+                            range: "18°C - 25°C",
+                            suitable: "வாழை, மஞ்சள், தேங்காய்",
+                            why: "மிதமான குளிர்காலம் காய் மற்றும் கிழங்கு வளர்ச்சிக்கு ஆதரவாக உள்ளது",
+                            growth: "ஆண்டு முழுவதும்",
+                            fertilizer: "வாழைக்கு: 200:100:300 கிராம் NPK/தாவரம்",
+                            irrigation: "வழக்கமான சொட்டு பாசனம்",
+                            disease: "வாழை கிழங்கு வீவில்",
+                            symptoms: "கிழங்கில் சுரங்கங்கள், வளர்ச்சி குறைதல்",
+                            prevention: "நடவு முன் கிழங்குகளை பூச்சிக்கொல்லி கொண்டு சிகிச்சை செய்யவும்"
+                    }
+
+                    ,
+                    mediumTemp: {
+                        soil: "கருமண், சிவப்பு மணல், களிமண் களிமண்",
+                            range: "25°C - 32°C",
+                            suitable: "மரவள்ளி, மக்காச்சோளம், பருப்பு வகைகள்",
+                            why: "தென்மேற்கு பருவமழை இந்த பயிர்களை ஆதரிக்கிறது",
+                            growth: "மரவள்ளி: ஜூன் - டிசம்பர்",
+                            fertilizer: "மரவள்ளிக்கு: 100:100:150 கிகி NPK/ஹெக்டேர்",
+                            irrigation: "பெரும்பாலும் மழை நீர் சார்ந்தது",
+                            disease: "மரவள்ளி scale insect",
+                            symptoms: "தண்டுகளில் scales, கரி பூஞ்சை",
+                            prevention: "பாதிக்கப்பட்ட பகுதிகளை கத்தரித்து எரிக்கவும்"
+                    }
+
+                    ,
+                    highTemp: {
+                        soil: "கருமண், சிவப்பு மணல், களிமண் களிமண்",
+                            range: "32°C - 40°C",
+                            suitable: "பருத்தி, மரவள்ளி",
+                            why: "பருத்திக்கு கருமண் ஏற்றது. மரவள்ளி கடினமான பயிர்",
+                            growth: "பருத்தி: ஏப்ரல் - ஆகஸ்ட்",
+                            fertilizer: "பருத்திக்கு: 80:40:40 கிகி NPK/ஹெக்டேர்",
+                            irrigation: "சொட்டு பாசனம் முக்கியம்",
+                            disease: "பருத்தி வேர் அழுகல்",
+                            symptoms: "வாடுதல், வேர் அழுகல்",
+                            prevention: "நீண்ட கால பயிர் சுழற்சி பயிற்சி செய்யவும்"
+                    }
+                }
+            }
+
+            ,
+            "திருவள்ளூர்": {
+
+                rainfall: 1100,
+                crops: {
+                    lowTemp: {
+                        soil: "கடற்கரை வண்டல், சிவப்பு மணல், களிமண்",
+                            range: "18°C - 25°C",
+                            suitable: "மலர்கள், காய்கறிகள்",
+                            why: "மலர் தரம் மற்றும் காய்கறிகளுக்கு குளிர் காலநிலை சிறந்தது",
+                            growth: "நவம்பர் - மார்ச்",
+                            fertilizer: "மல்லிக்கு: 120:180:120 கிகி NPK/ஹெக்டேர்",
+                            irrigation: "சொட்டு பாசனம்",
+                            disease: "நிலக்கடலை கிரவுன் அழுகல்",
+                            symptoms: "மண் மட்டத்தில் தண்டு அழுகல்",
+                            prevention: "விதைகளை தைரம் கொண்டு சிகிச்சை செய்யவும்"
+                    }
+
+                    ,
+                    mediumTemp: {
+                        soil: "கடற்கரை வண்டல், சிவப்பு மணல், களிமண்",
+                            range: "25°C - 32°C",
+                            suitable: "நெல், நிலக்கடலை",
+                            why: "வண்டல் சமவெளிகளில் முதன்மை பருவம்",
+                            growth: "சம்பா நெல்: ஆகஸ்ட் - ஜனவரி",
+                            fertilizer: "நெல்லுக்கு: 120:50:50 கிகி NPK/ஹெக்டேர்",
+                            irrigation: "மழை நீர் சார்ந்தது மற்றும் தொட்டி பாசனம்",
+                            disease: "நெல் திரள் கம்பளிப்புழு",
+                            symptoms: "இலை உதிர்தல், இலைகளின் எலும்பு மண்டலம்",
+                            prevention: "ஒளி பொறிகள் அமைக்கவும், குவினால்ஃபாஸ் தெளிக்கவும்"
+                    }
+
+                    ,
+                    highTemp: {
+                        soil: "கடற்கரை வண்டல், சிவப்பு மணல், களிமண்",
+                            range: "32°C - 40°C",
+                            suitable: "மா, கொய்யா, முந்திரி",
+                            why: "வெப்பத்தை தாங்கும் பழ மரங்கள்",
+                            growth: "மா அறுவடை (ஏப்ரல்-ஜூன்)",
+                            fertilizer: "மாவுக்கு: 900:250:900 கிராம் NPK/மரம்/ஆண்டு",
+                            irrigation: "தோட்டங்களுக்கு சொட்டு பாசனம்",
+                            disease: "மாங்காய் பழ ஈ",
+                            symptoms: "பழங்களில் முட்டைப்புழுக்கள்",
+                            prevention: "மெதில் யூஜினால் பொறிகள் பயன்படுத்தவும்"
+                    }
+                }
+            }
+
+            ,
+            "திருவண்ணாமலை": {
+
+                rainfall: 1000,
+                crops: {
+                    lowTemp: {
+                        soil: "சிவப்பு களிமண், மணல்",
+                            range: "18°C - 25°C",
+                            suitable: "காய்கறிகள், மலர்கள், பருப்பு வகைகள்",
+                            why: "தரமான உற்பத்திக்கு ஏற்ற குளிர் காலநிலை",
+                            growth: "நவம்பர் - பிப்ரவரி",
+                            fertilizer: "நுண்ணூட்டச்சத்துக்களுடன் சமநிலை NPK",
+                            irrigation: "நீர் திறனுக்கு சொட்டு பாசனம்",
+                            disease: "மா அந்த்ராக்னோஸ்",
+                            symptoms: "பழங்கள் மற்றும் இலைகளில் கருப்பு புள்ளிகள்",
+                            prevention: "காப்பர் ஆக்சிக்ளோரைடு 50% WP தெளிக்கவும்"
+                    }
+
+                    ,
+                    mediumTemp: {
+                        soil: "சிவப்பு களிமண், மணல்",
+                            range: "25°C - 32°C",
+                            suitable: "நெல், கரும்பு, சோளம்",
+                            why: "வடகிழக்கு பருவமழையை பயன்படுத்தும் முக்கிய பருவம்",
+                            growth: "அக்டோபர் - ஜனவரி",
+                            fertilizer: "நெல்லுக்கு: 120:50:50 கிகி NPK/ஹெக்டேர்",
+                            irrigation: "மழை நீர் சார்ந்தது கூடுதல் பாசனத்துடன்",
+                            disease: "நெல் case worm",
+                            symptoms: "இலைகள் வெட்டப்பட்டு cases ஆக மடிக்கப்படுகின்றன",
+                            prevention: "தற்காலிகமாக நீர் வடிகட்டவும், குளோர்பைரிஃபாஸ் தெளிக்கவும்"
+                    }
+
+                    ,
+                    highTemp: {
+                        soil: "சிவப்பு களிமண், மணல்",
+                            range: "32°C - 40°C",
+                            suitable: "நிலக்கடலை, பருப்பு வகைகள், மா",
+                            why: "வறட்சியை தாங்கும் பயிர்கள் கோடை வெப்பத்தை தாங்கும்",
+                            growth: "ஏப்ரல் - ஜூலை",
+                            fertilizer: "நிலக்கடலைக்கு: 20:60:40 கிகி NPK/ஹெக்டேர் + ஜிப்சம்",
+                            irrigation: "நீர் பாதுகாப்புடன் சொட்டு பாசனம்",
+                            disease: "நிலக்கடலில் இலை சுரங்கப்புழு",
+                            symptoms: "இலைகளில் serpentine சுரங்கங்கள்",
+                            prevention: "மோனோகுரோட்டோஃபாஸ் 36% SL தெளிக்கவும்"
+                    }
+                }
+            }
+
+            ,
+            "திருவாரூர்": {
+
+                rainfall: 1150,
+                crops: {
+                    lowTemp: {
+                        soil: "டெல்டா வண்டல், களிமண்",
+                            range: "18°C - 25°C",
+                            suitable: "வாழை, தேங்காய், வெற்றிலை",
+                            why: "அதிக நீர் மட்டம் பல்லாண்டு பயிர்களை ஆதரிக்கிறது",
+                            growth: "ஆண்டு முழுவதும்",
+                            fertilizer: "வாழைக்கு: 200:100:300 கிராம் NPK/தாவரம்",
+                            irrigation: "வழக்கமான பாசனம் அத்தியாவசியம்",
+                            disease: "கரும்பு pokkah boeng",
+                            symptoms: "சிதைந்த இலைகள், தண்டு முறுக்கல்",
+                            prevention: "நோயான மேற்பகுதிகளை அகற்றவும், கார்பெண்டாசிம் தெளிக்கவும்"
+                    }
+
+                    ,
+                    mediumTemp: {
+                        soil: "டெல்டா வண்டல், களிமண்",
+                            range: "25°C - 32°C",
+                            suitable: "நெல், கரும்பு",
+                            why: "காவேரி டெல்டாவின் இதயம், நெல்லுக்கு ஏற்றது",
+                            growth: "சம்பா நெல்: ஆகஸ்ட் - ஜனவரி",
+                            fertilizer: "நெல்லுக்கு: 120:50:50 கிகி NPK/ஹெக்டேர்",
+                            irrigation: "கால்வாய் பாசனம் மற்றும் மழை நீர் சார்ந்தது",
+                            disease: "நெல் false smut",
+                            symptoms: "தானியங்களில் ஆரஞ்சு-கருப்பு spore பந்துகள்",
+                            prevention: "பூட் இலை நிலையில் propiconazole தெளிக்கவும்"
+                    }
+
+                    ,
+                    highTemp: {
+                        soil: "டெல்டா வண்டல், களிமண்",
+                            range: "32°C - 40°C",
+                            suitable: "உளுந்து, பாசிப்பயிர், எள்ளு",
+                            why: "எஞ்சிய ஈரப்பதத்தை பயன்படுத்தும் குறுகிய கால பயிர்கள்",
+                            growth: "மார்ச் - ஜூன்",
+                            fertilizer: "பருப்பு வகைகளுக்கு: 25:50:25 கிகி NPK/ஹெக்டேர் + ரைசோபியம்",
+                            irrigation: "2-3 மெல்லிய பாசனம்",
+                            disease: "பருப்பு வகைகளில் பவுடரி துரு",
+                            symptoms: "இலைகளில் வெள்ளை பவுடர் வளர்ச்சி",
+                            prevention: "வெட்டெபிள் சல்பர் 80% WP தெளிக்கவும்"
+                    }
+                }
+            }
+
+            ,
+            "வேலூர்": {
+
+                rainfall: 1000,
+                crops: {
+                    lowTemp: {
+                        soil: "சிவப்பு மணல், களிமண் களிமண்",
+                            range: "18°C - 25°C",
+                            suitable: "மலர்கள், காய்கறிகள், மஞ்சள்",
+                            why: "தரமான உற்பத்திக்கு ஏற்ற காலநிலை",
+                            growth: "நவம்பர் - மார்ச்",
+                            fertilizer: "மலர்களுக்கு: 120:180:120 கிகி NPK/ஹெக்டேர்",
+                            irrigation: "பரிந்துரைக்கப்பட்ட சொட்டு பாசனம்",
+                            disease: "மா இலை வலைப்புழு",
+                            symptoms: "இலைகளில் வலை கட்டுதல் மற்றும் உண்ணுதல்",
+                            prevention: "பாதிக்கப்பட்ட இலைகளை கத்தரிக்கவும், கார்பேரில் தெளிக்கவும்"
+                    }
+
+                    ,
+                    mediumTemp: {
+                        soil: "சிவப்பு மணல், களிமண் களிமண்",
+                            range: "25°C - 32°C",
+                            suitable: "நெல், கரும்பு, மக்காச்சோளம்",
+                            why: "பருவமழை நீரை பயன்படுத்தும் முக்கிய பருவம்",
+                            growth: "அக்டோபர் - ஜனவரி",
+                            fertilizer: "நெல்லுக்கு: 120:50:50 கிகி NPK/ஹெக்டேர்",
+                            irrigation: "தொட்டி மற்றும் கால்வாய் பாசனம்",
+                            disease: "கரும்பு கறையான்கள்",
+                            symptoms: "வாடுதல், வேர் சேதம்",
+                            prevention: "குளோர்பைரிஃபாஸ் கொண்டு மண்ணை சிகிச்சை செய்யவும்"
+                    }
+
+                    ,
+                    highTemp: {
+                        soil: "சிவப்பு மணல், களிமண் களிமண்",
+                            range: "32°C - 40°C",
+                            suitable: "மா, நிலக்கடலை, பருப்பு வகைகள்",
+                            why: "கோடைக்கு ஏற்ற வறட்சியை தாங்கும் பயிர்கள்",
+                            growth: "ஏப்ரல் - ஜூலை",
+                            fertilizer: "மாவுக்கு: 900:250:900 கிராம் NPK/மரம்/ஆண்டு",
+                            irrigation: "சொட்டு பாசனம் முக்கியம்",
+                            disease: "நெல் gundhi bug",
+                            symptoms: "நிறம் மாறிய, உமி தானியங்கள்",
+                            prevention: "வயல் எல்லைகளில் மெதில் பாராதியான் தூவவும்"
+                    }
+                }
+            }
+
+            ,
+            "விழுப்புரம்": {
+
+                rainfall: 1050,
+                crops: {
+                    lowTemp: {
+                        soil: "சிவப்பு களிமண், கடற்கரை வண்டல்",
+                            range: "18°C - 25°C",
+                            suitable: "காய்கறிகள், பருப்பு வகைகள், மலர்கள்",
+                            why: "எஞ்சிய ஈரப்பதம் குளிர்கால பயிர்களை ஆதரிக்கிறது",
+                            growth: "நவம்பர் - பிப்ரவரி",
+                            fertilizer: "காய்கறிகளுக்கு சமநிலை NPK",
+                            irrigation: "தேவைப்பட்டால் மெல்லிய பாசனம்",
+                            disease: "கரும்பு மொசைக்",
+                            symptoms: "இலைகளில் மஞ்சள்-பச்சை மொசைக் வடிவம்",
+                            prevention: "நோயற்ற கட்டைகளை பயன்படுத்தவும்"
+                    }
+
+                    ,
+                    mediumTemp: {
+                        soil: "சிவப்பு களிமண், கடற்கரை வண்டல்",
+                            range: "25°C - 32°C",
+                            suitable: "நெல், நிலக்கடலை, கரும்பு",
+                            why: "நல்ல மழையுடன் முக்கிய பயிர் பருவம்",
+                            growth: "அக்டோபர் - ஜனவரி",
+                            fertilizer: "நெல்லுக்கு: 120:50:50 கிகி NPK/ஹெக்டேர்",
+                            irrigation: "மழை நீர் சார்ந்தது கூடுதல் பாசனத்துடன்",
+                            disease: "நெல் கழுத்து பிளாஸ்ட்",
+                            symptoms: "கழுத்து அழுகல், வெள்ளை காது தலைகள்",
+                            prevention: "அதிக நைட்ரஜன் தவிர்க்கவும், டிரைசைக்ளசோல் தெளிக்கவும்"
+                    }
+
+                    ,
+                    highTemp: {
+                        soil: "சிவப்பு களிமண், கடற்கரை வண்டல்",
+                            range: "32°C - 40°C",
+                            suitable: "முந்திரி, மா, பருப்பு வகைகள்",
+                            why: "வறண்ட பருவத்திற்கு வெப்பத்தை தாங்கும் பயிர்கள்",
+                            growth: "தோட்டங்களுக்கு ஆண்டு முழுவதும்",
+                            fertilizer: "முந்திரிக்கு: 500:125:125 கிராம் NPK/மரம்",
+                            irrigation: "தோட்டங்களுக்கு உயிர்காக்கும் பாசனம்",
+                            disease: "மாவில் பழ அழுகல்",
+                            symptoms: "பழங்கள் அழுகுதல்",
+                            prevention: "காய் வளர்ச்சி during கார்பெண்டாசிம் தெளிக்கவும்"
+                    }
+                }
+            }
+
+            ,
+            "விருதுநகர்": {
+
+                rainfall: 830,
+                crops: {
+                    lowTemp: {
+                        soil: "கருமண், சிவப்பு மணல், களிமண்",
+                            range: "18°C - 25°C",
+                            suitable: "வாழை, கொய்யா, வெங்காயம்",
+                            why: "காய் வளர்ச்சிக்கு மிதமான குளிர்காலம்",
+                            growth: "நவம்பர் - பிப்ரவரி",
+                            fertilizer: "வாழைக்கு: 200:100:300 கிராம் NPK/தாவரம்",
+                            irrigation: "வழக்கமான பாசனம் தேவை",
+                            disease: "பருத்தி இலைப்புள்ளி",
+                            symptoms: "இலைகளில் வட்ட புள்ளிகள்",
+                            prevention: "காப்பர்-அடிப்படையிலான பூஞ்சைக்கொல்லி தெளிக்கவும்"
+                    }
+
+                    ,
+                    mediumTemp: {
+                        soil: "கருமண், சிவப்பு மணல், களிமண்",
+                            range: "25°C - 32°C",
+                            suitable: "நெல், தினை, நிலக்கடலை",
+                            why: "பருவமழையை பயன்படுத்தும் முக்கிய பருவம்",
+                            growth: "அக்டோபர் - ஜனவரி",
+                            fertilizer: "நெல்லுக்கு: 120:50:50 கிகி NPK/ஹெக்டேர்",
+                            irrigation: "மழை நீர் சார்ந்தது கூடுதல் பாசனத்துடன்",
+                            disease: "நெல் இலை மடிப்புப்புழு",
+                            symptoms: "இலைகள் மடிந்து உண்ணப்படுதல்",
+                            prevention: "கார்ட்டாப் ஹைட்ரோகுளோரைடு தெளிக்கவும்"
+                    }
+
+                    ,
+                    highTemp: {
+                        soil: "கருமண், சிவப்பு மணல், களிமண்",
+                            range: "32°C - 40°C",
+                            suitable: "கம்பு, பருப்பு வகைகள், பருத்தி",
+                            why: "வறண்ட கோடைக்கு அத்தியாவசியமான வறட்சி-எதிர்ப்பு பயிர்கள்",
+                            growth: "ஏப்ரல் - ஜூலை",
+                            fertilizer: "தினை வகைகளுக்கு குறைந்த அளவு; 40:30:30 கிகி NPK/ஹெக்டேர்",
+                            irrigation: "சொட்டு அமைப்பு மூலம் உயிர்காக்கும் பாசனம்",
+                            disease: "தினை கீழ் பூஞ்சை",
+                            symptoms: "மஞ்சளாகும் இலைகள், கீழ்புறம் வெள்ளை பூஞ்சை வளர்ச்சி",
+                            prevention: "விதைகளை மெட்டாலாக்சில் கொண்டு சிகிச்சை செய்யவும்"
+                    }
+                }
+            }
+        }
+    }
+
+    ,
+    hi: {
+        title: "तमिलनाडु कृषि सलाह",
+            subtitle: "तमिलनाडु के जिलों के लिए मौसम-आधारित फसल सिफारिशें और कृषि मार्गदर्शन प्राप्त करें",
+            placeholder: "अपना शहर या जिला दर्ज करें (उदाहरण: तूतीकोरिन)",
+            search: "खोजें",
+            currentWeather: "वर्तमान मौसम",
+            humidity: "आर्द्रता",
+            wind: "हवा",
+            pressure: "दबाव",
+            recommendedCrops: "अनुशंसित फसलें",
+            possibleDiseases: "संभावित रोग और रोकथाम",
+            last6Days: "पिछले 6 दिनों का मौसम",
+            crop: "फसल",
+            soilType: "मिट्टी का प्रकार",
+            temperatureRange: "तापमान सीमा",
+            whySuitable: "क्यों उपयुक्त है",
+            growthPeriod: "विकास अवधि",
+            fertilizer: "उर्वरक सिफारिश",
+            irrigation: "सिंचाई सलाह",
+            disease: "रोग",
+            symptoms: "लक्षण",
+            prevention: "रोकथाम",
+            loading: "डेटा लोड हो रहा है...",
+            error: "शहर नहीं मिला। कृपया वर्तनी जांचें।"
+    }
+}
+
+;
+
+// Current language
+let currentLang='en';
+
+// Search button event listener
+searchBtn.addEventListener('click', ()=> {
+        const city=cityInput.value.trim();
+
+        if (city) {
+            getWeatherData(city);
+        }
+
+        else {
+            showError(translations[currentLang].error);
+        }
+    });
+
+// Enter key event for input
+cityInput.addEventListener('keypress', (e)=> {
+        if (e.key==='Enter') {
+            searchBtn.click();
+        }
+    });
+
+// Language change event listener
+languageSelect.addEventListener('change', (e)=> {
+        currentLang=e.target.value;
+        updateLanguage();
+        // If there's already data displayed, update it with the new language
+        const currentDistrict=districtNameEl.textContent;
+
+        if (currentDistrict && currentDistrict !=='-') {
+            getWeatherData(currentDistrict);
+        }
+    });
+
+// Update language function
+function updateLanguage() {
+    document.querySelector('.search-section h1').textContent=translations[currentLang].title;
+    document.querySelector('.subtitle').textContent=translations[currentLang].subtitle;
+    cityInput.placeholder=translations[currentLang].placeholder;
+    searchBtn.textContent=translations[currentLang].search;
+    document.querySelector('.weather-card h3').textContent=translations[currentLang].currentWeather;
+    document.querySelector('.crops-card h4').textContent=translations[currentLang].recommendedCrops;
+    document.querySelector('.diseases-card h4').textContent=translations[currentLang].possibleDiseases;
+    document.querySelector('.card:last-child h3').textContent=translations[currentLang].last6Days;
+
+    // Update weather detail labels
+    document.querySelectorAll('.detail-label span')[0].textContent=translations[currentLang].humidity;
+    document.querySelectorAll('.detail-label span')[1].textContent=translations[currentLang].wind;
+    document.querySelectorAll('.detail-label span')[2].textContent=translations[currentLang].pressure;
+}
+
+// Get weather data from OpenWeatherMap
+async function getWeatherData(city) {
+    showLoading();
+    hideError();
+    hideWeatherResult();
+
+    try {
+        // Get coordinates first
+        const geoRes=await fetch(`https: //api.openweathermap.org/geo/1.0/direct?q=${city}&limit=1&appid=${apiKey}`);
+            const geoData=await geoRes.json();
+
+            if ( !geoData.length) {
+                throw new Error(translations[currentLang].error);
+            }
+
+            const {
+                lat, lon, name
+            }
+
+            =geoData[0];
+
+            // Get current weather
+            const weatherRes=await fetch(`https: //api.openweathermap.org/data/2.5/weather?lat=${lat}&lon=${lon}&units=metric&appid=${apiKey}`);
+                const weatherData=await weatherRes.json();
+
+                // Process and display data
+                displayWeatherData(name, weatherData);
+                displayCropRecommendations(name, weatherData);
+                displayHistoricalWeather(lat, lon);
+
+                hideLoading();
+                showWeatherResult();
+            }
+
+            catch (error) {
+                hideLoading();
+                showError(error.message);
+            }
+        }
+
+        // Display weather data
+        function displayWeatherData(city, data) {
+            districtNameEl.textContent=city;
+
+            // Set weather icon based on temperature
+            const temp=data.main.temp;
+            let iconClass='fas fa-cloud';
+
+            if (temp < 20) {
+                iconClass='fas fa-snowflake';
+            }
+
+            else if (temp >=20 && temp < 30) {
+                iconClass='fas fa-cloud';
+            }
+
+            else {
+                iconClass='fas fa-sun';
+            }
+
+            weatherIconEl.className=iconClass;
+
+            temperatureEl.textContent=`$ {
+                Math.round(temp)
+            }
+
+            °C`;
+            descriptionEl.textContent=data.weather[0].description.charAt(0).toUpperCase() + data.weather[0].description.slice(1);
+
+            humidityEl.textContent=`$ {
+                data.main.humidity
+            }
+
+            %`;
+
+            windEl.textContent=`$ {
+                data.wind.speed
+            }
+
+            m/s`;
+
+            pressureEl.textContent=`$ {
+                data.main.pressure
+            }
+
+            hPa`;
+        }
+
+        // Display crop recommendations based on district and temperature
+        function displayCropRecommendations(district, weatherData) {
+            const temp=weatherData.main.temp;
+            let tempCategory;
+
+            if (temp < 25) {
+                tempCategory='lowTemp';
+            }
+
+            else if (temp >=25 && temp <=32) {
+                tempCategory='mediumTemp';
+            }
+
+            else {
+                tempCategory='highTemp';
+            }
+
+            // Check if we have data for this district
+            const districtInfo=districtData[district];
+
+            if ( !districtInfo) {
+                // Use default recommendations if district not found
+                displayDefaultCrops(tempCategory);
+                return;
+            }
+
+            const cropInfo=districtInfo.crops[tempCategory];
+
+            // Clear previous content
+            cropsList.innerHTML='';
+            diseasesList.innerHTML='';
+
+            // Display crop information with icons
+            cropsList.innerHTML=` <div class="info-item" > <span class="info-label" > <i class="fas fa-seedling info-icon" style="color: #4caf50;" ></i> $ {
+                translations[currentLang].crop
+            }
+
+            : </span> <span class="info-value" >$ {
+                cropInfo.suitable
+            }
+
+            </span> </div> <div class="info-item" > <span class="info-label" > <i class="fas fa-mountain info-icon" style="color: #795548;" ></i> $ {
+                translations[currentLang].soilType
+            }
+
+            : </span> <span class="info-value" >$ {
+                cropInfo.soil
+            }
+
+            </span> </div> <div class="info-item" > <span class="info-label" > <i class="fas fa-thermometer-half info-icon" style="color: #f44336;" ></i> $ {
+                translations[currentLang].temperatureRange
+            }
+
+            : </span> <span class="info-value" >$ {
+                cropInfo.range
+            }
+
+            </span> </div> <div class="info-item" > <span class="info-label" > <i class="fas fa-check-circle info-icon" style="color: #2196f3;" ></i> $ {
+                translations[currentLang].whySuitable
+            }
+
+            : </span> <span class="info-value" >$ {
+                cropInfo.why
+            }
+
+            </span> </div> <div class="info-item" > <span class="info-label" > <i class="fas fa-calendar-alt info-icon" style="color: #ff9800;" ></i> $ {
+                translations[currentLang].growthPeriod
+            }
+
+            : </span> <span class="info-value" >$ {
+                cropInfo.growth
+            }
+
+            </span> </div> <div class="info-item" > <span class="info-label" > <i class="fas fa-flask info-icon" style="color: #9c27b0;" ></i> $ {
+                translations[currentLang].fertilizer
+            }
+
+            : </span> <span class="info-value" >$ {
+                cropInfo.fertilizer
+            }
+
+            </span> </div> <div class="info-item" > <span class="info-label" > <i class="fas fa-tint info-icon" style="color: #00bcd4;" ></i> $ {
+                translations[currentLang].irrigation
+            }
+
+            : </span> <span class="info-value" >$ {
+                cropInfo.irrigation
+            }
+
+            </span> </div> `;
+
+            // Display disease information with icons
+            diseasesList.innerHTML=` <div class="info-item" > <span class="info-label" > <i class="fas fa-bug info-icon" style="color: #8bc34a;" ></i> $ {
+                translations[currentLang].disease
+            }
+
+            : </span> <span class="info-value" >$ {
+                cropInfo.disease
+            }
+
+            </span> </div> <div class="info-item" > <span class="info-label" > <i class="fas fa-exclamation-triangle info-icon" style="color: #ff5722;" ></i> $ {
+                translations[currentLang].symptoms
+            }
+
+            : </span> <span class="info-value" >$ {
+                cropInfo.symptoms
+            }
+
+            </span> </div> <div class="info-item" > <span class="info-label" > <i class="fas fa-shield-alt info-icon" style="color: #3f51b5;" ></i> $ {
+                translations[currentLang].prevention
+            }
+
+            : </span> <span class="info-value" >$ {
+                cropInfo.prevention
+            }
+
+            </span> </div> `;
+        }
+
+        // Display default crops if district data is not available
+        function displayDefaultCrops(tempCategory) {
+            let crops, diseases;
+
+            if (tempCategory==='lowTemp') {
+                crops= {
+                    suitable: "Wheat, Barley, Mustard",
+                    soil: "Loamy soil with good drainage",
+                    range: "Below 25°C",
+                    why: "Cool temperatures are ideal for these winter crops",
+                    growth: "Nov - Mar",
+                    fertilizer: "Balanced NPK with emphasis on phosphorus",
+                    irrigation: "2-3 irrigations at critical growth stages"
+                }
+
+                ;
+
+                diseases= {
+                    disease: "Wheat Rust",
+                    symptoms: "Orange-yellow pustules on leaves and stems",
+                    prevention: "Use resistant varieties and timely fungicide application"
+                }
+
+                ;
+            }
+
+            else if (tempCategory==='mediumTemp') {
+                crops= {
+                    suitable: "Rice, Maize, Soybean",
+                    soil: "Clay loam with good water retention",
+                    range: "25°C - 32°C",
+                    why: "Moderate temperatures with adequate rainfall support these crops",
+                    growth: "Jun - Oct",
+                    fertilizer: "Nitrogen-rich fertilizers with micronutrients",
+                    irrigation: "Regular irrigation maintaining soil moisture"
+                }
+
+                ;
+
+                diseases= {
+                    disease: "Rice Blast",
+                    symptoms: "Diamond-shaped lesions on leaves, neck rot",
+                    prevention: "Use resistant varieties, avoid excess nitrogen"
+                }
+
+                ;
+            }
+
+            else {
+                crops= {
+                    suitable: "Sorghum, Pearl Millet, Cotton",
+                    soil: "Well-drained sandy loam",
+                    range: "Above 32°C",
+                    why: "Heat-tolerant crops that can withstand high temperatures",
+                    growth: "Mar - Jul",
+                    fertilizer: "Low nitrogen, balanced phosphorus and potassium",
+                    irrigation: "Water conservation techniques, drip irrigation"
+                }
+
+                ;
+
+                diseases= {
+                    disease: "Cotton Bollworm",
+                    symptoms: "Holes in flower buds and bolls",
+                    prevention: "Use pheromone traps and biological control agents"
+                }
+
+                ;
+            }
+
+            // Clear previous content
+            cropsList.innerHTML='';
+            diseasesList.innerHTML='';
+
+            // Display crop information with icons
+            cropsList.innerHTML=` <div class="info-item" > <span class="info-label" > <i class="fas fa-seedling info-icon" style="color: #4caf50;" ></i> $ {
+                translations[currentLang].crop
+            }
+
+            : </span> <span class="info-value" >$ {
+                crops.suitable
+            }
+
+            </span> </div> <div class="info-item" > <span class="info-label" > <i class="fas fa-mountain info-icon" style="color: #795548;" ></i> $ {
+                translations[currentLang].soilType
+            }
+
+            : </span> <span class="info-value" >$ {
+                crops.soil
+            }
+
+            </span> </div> <div class="info-item" > <span class="info-label" > <i class="fas fa-thermometer-half info-icon" style="color: #f44336;" ></i> $ {
+                translations[currentLang].temperatureRange
+            }
+
+            : </span> <span class="info-value" >$ {
+                crops.range
+            }
+
+            </span> </div> <div class="info-item" > <span class="info-label" > <i class="fas fa-check-circle info-icon" style="color: #2196f3;" ></i> $ {
+                translations[currentLang].whySuitable
+            }
+
+            : </span> <span class="info-value" >$ {
+                crops.why
+            }
+
+            </span> </div> <div class="info-item" > <span class="info-label" > <i class="fas fa-calendar-alt info-icon" style="color: #ff9800;" ></i> $ {
+                translations[currentLang].growthPeriod
+            }
+
+            : </span> <span class="info-value" >$ {
+                crops.growth
+            }
+
+            </span> </div> <div class="info-item" > <span class="info-label" > <i class="fas fa-flask info-icon" style="color: #9c27b0;" ></i> $ {
+                translations[currentLang].fertilizer
+            }
+
+            : </span> <span class="info-value" >$ {
+                crops.fertilizer
+            }
+
+            </span> </div> <div class="info-item" > <span class="info-label" > <i class="fas fa-tint info-icon" style="color: #00bcd4;" ></i> $ {
+                translations[currentLang].irrigation
+            }
+
+            : </span> <span class="info-value" >$ {
+                crops.irrigation
+            }
+
+            </span> </div> `;
+
+            // Display disease information with icons
+            diseasesList.innerHTML=` <div class="info-item" > <span class="info-label" > <i class="fas fa-bug info-icon" style="color: #8bc34a;" ></i> $ {
+                translations[currentLang].disease
+            }
+
+            : </span> <span class="info-value" >$ {
+                diseases.disease
+            }
+
+            </span> </div> <div class="info-item" > <span class="info-label" > <i class="fas fa-exclamation-triangle info-icon" style="color: #ff5722;" ></i> $ {
+                translations[currentLang].symptoms
+            }
+
+            : </span> <span class="info-value" >$ {
+                diseases.symptoms
+            }
+
+            </span> </div> <div class="info-item" > <span class="info-label" > <i class="fas fa-shield-alt info-icon" style="color: #3f51b5;" ></i> $ {
+                translations[currentLang].prevention
+            }
+
+            : </span> <span class="info-value" >$ {
+                diseases.prevention
+            }
+
+            </span> </div> `;
+        }
+
+        // Display historical weather (mock data for demo)
+        function displayHistoricalWeather(lat, lon) {
+            historicalWeatherEl.innerHTML='';
+
+            // Get the last 6 days (excluding today)
+            const days=[];
+
+            for (let i=6; i >=1; i--) {
+                const date=new Date();
+                date.setDate(date.getDate() - i);
+                days.push(date);
+            }
+
+            // Create day cards
+            days.forEach(day=> {
+                    const dayName=day.toLocaleDateString('en-US', {
+                        weekday: 'short'
+                    });
+                const randomTemp=Math.floor(Math.random() * 15) + 20; // Random temp between 20-35
+                const descriptions=['Sunny', 'Cloudy', 'Partly Cloudy', 'Light Rain', 'Clear'];
+                const randomDescription=descriptions[Math.floor(Math.random() * descriptions.length)];
+
+                const dayCard=document.createElement('div');
+                dayCard.className='day-card';
+
+                dayCard.innerHTML=` <div class="day-name" >$ {
+                    dayName
+                }
+
+                </div> <div class="day-temp" >$ {
+                    randomTemp
+                }
+
+                °C</div> <div class="day-description" >$ {
+                    randomDescription
+                }
+
+                </div> `;
+                historicalWeatherEl.appendChild(dayCard);
+            });
+    }
+
+    // UI Helper Functions
+    function showLoading() {
+        loading.classList.remove('hidden');
+
+        loading.innerHTML=`<i class="fas fa-spinner fa-spin" ></i> $ {
+            translations[currentLang].loading
+        }
+
+        `;
+    }
+
+    function hideLoading() {
+        loading.classList.add('hidden');
+    }
+
+    function showError(message) {
+        errorBox.textContent=message;
+        errorBox.classList.remove('hidden');
+    }
+
+    function hideError() {
+        errorBox.classList.add('hidden');
+    }
+
+    function showWeatherResult() {
+        weatherResult.classList.remove('hidden');
+    }
+
+    function hideWeatherResult() {
+        weatherResult.classList.add('hidden');
+    }
+
+    // Initialize the page with default language
+    updateLanguage();
+
+    // Add sample districts to the input for easier testing
+    const sampleDistricts=['Chennai', 'Thoothukudi'];
+
+    cityInput.placeholder=`$ {
+        translations[currentLang].placeholder
+    }
+
+    (e.g., $ {
+            sampleDistricts[Math.floor(Math.random() * sampleDistricts.length)]
+        })`;
+
+    // Auto-focus on the search input
+    cityInput.focus();
+    </script> </body> </html>

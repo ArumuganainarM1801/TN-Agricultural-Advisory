@@ -1,0 +1,9 @@
+{
+  "projects": {
+    "default": "web-app-a5534",
+    "stagging": "web-app-a5534",
+    "staging": "web-app-a5534"
+  },
+  "targets": {},
+  "etags": {}
+}
